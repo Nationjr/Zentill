@@ -93,7 +93,6 @@ export default function App() {
                 supplierAddress={settings.supplierAddress}
                 taxBps={settings.taxBps}
                 supplierBps={settings.supplierBps}
-                onNavigateSettings={() => setTab('settings')}
               />
             </motion.div>
           ) : (

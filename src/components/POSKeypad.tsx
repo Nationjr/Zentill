@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Delete, Settings, CheckCircle, RefreshCw } from 'lucide-react'
+import { Delete, CheckCircle, RefreshCw } from 'lucide-react'
 import { useAccount, useWriteContract, useWaitForTransactionReceipt } from 'wagmi'
 import { getUsdc, buildTxExplorerUrl } from '@/onchain-facts'
 import { toast } from 'sonner'
@@ -19,10 +19,9 @@ interface Props {
   supplierAddress: string
   taxBps: number
   supplierBps: number
-  onNavigateSettings: () => void
 }
 
-export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _contractAbi, supplierAddress: _supplierAddress, taxBps, supplierBps, onNavigateSettings }: Props) {
+export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _contractAbi, supplierAddress: _supplierAddress, taxBps, supplierBps }: Props) {
   void _contractAddress; void _contractAbi
   const { address, isConnected } = useAccount()
   const { rates: fxRates, status: fxStatus, updatedAt: fxUpdatedAt, refresh: fxRefresh } = useFxRates()
@@ -125,9 +124,6 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
       {/* Status bar */}
       <div className="flex items-center justify-between px-1">
         <div className="text-xs font-medium" style={{ color: 'var(--muted)' }}>Zentill POS</div>
-        <button onClick={onNavigateSettings} className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors p-1 rounded-lg hover:bg-[var(--surface-muted)]">
-          <Settings size={16} />
-        </button>
       </div>
 
       {/* Amount display */}
