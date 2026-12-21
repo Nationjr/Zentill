@@ -8,7 +8,7 @@ This is the **project memory** - what Arc Studio remembers about building this a
 
 ## What This App Does
 
-Full-stack USDC Point of Sale dApp on Arc. Merchants enter amounts, generate QR codes, and process payments onchain via ArcPayCore.sol. Includes offline batch settlement (IndexedDB), yield sweep module (USYC), FX conversion for NGN/ARS/EUR/GBP, configurable payment splits, analytics with CSV export, and a background ArcPayAgent.ts for EOD yield scheduling and FX quotes.
+Full-stack USDC Point of Sale dApp on Arc. Merchants enter amounts, generate QR codes, and process payments onchain via ArcPayCore.sol. Includes offline batch settlement (IndexedDB), yield sweep module (USYC), FX conversion for NGN/ARS/EUR/GBP, configurable payment splits, analytics with CSV export, and a background ZentillAgent.ts for EOD yield scheduling and FX quotes.
 
 ## Deployed Contracts
 

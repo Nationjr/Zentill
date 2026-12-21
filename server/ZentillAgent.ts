@@ -1,12 +1,12 @@
 /**
- * ArcPayAgent — background agent for ArcPay Global POS
+ * ZentillAgent — background agent for Zentill
  *
  * Responsibilities:
  * 1. StableFX Hedging — monitor live FX rates, emit locked USDC quotes valid for 60 s
  * 2. EOD Yield Scheduler — cron at 23:59 to call sweepToYield(); unsweep at 06:00
  * 3. Payment event watcher — logs PaymentReceived events for x402 nanopayment hooks
  *
- * Run: bun run server/ArcPayAgent.ts
+ * Run: bun run server/ZentillAgent.ts
  *
  * Environment variables:
  *   RPC_PROXY_BASE_URL, RPC_PROXY_TOKEN, RPC_PROXY_CHAINS — Circle RPC proxy
@@ -43,7 +43,7 @@ const publicClient = createPublicClient({ chain: ARC_TESTNET_VIEM, transport: ht
 
 const CONTRACT_ADDRESS = (process.env.VITE_CONTRACT_ADDRESS ?? '') as Address
 
-const ARCPAY_ABI = parseAbi([
+const CORE_ABI = parseAbi([
   'function sweepToYield(address merchant) external',
   'function unsweepFromYield(address merchant, uint256 amount) external',
   'event PaymentReceived(bytes32 indexed invoiceId, address indexed merchant, uint256 grossAmount, uint256 platformFee, uint256 supplierShare, uint256 taxShare, uint256 netRevenue)',
@@ -89,29 +89,29 @@ function nextMs(h: number, m: number): number {
 async function scheduleSweep(merchant: Address) {
   const msUntilSweep = nextMs(23, 59)
   const msUntilUnsweep = nextMs(6, 0)
-  console.log(`[ArcPayAgent] EOD sweep scheduled in ${Math.round(msUntilSweep / 60000)} min`)
-  console.log(`[ArcPayAgent] Morning unsweep scheduled in ${Math.round(msUntilUnsweep / 60000)} min`)
+  console.log(`[ZentillAgent] EOD sweep scheduled in ${Math.round(msUntilSweep / 60000)} min`)
+  console.log(`[ZentillAgent] Morning unsweep scheduled in ${Math.round(msUntilUnsweep / 60000)} min`)
 
   setTimeout(async () => {
-    if (!process.env.AGENT_PRIVATE_KEY) { console.warn('[ArcPayAgent] No AGENT_PRIVATE_KEY — skipping sweep'); return }
+    if (!process.env.AGENT_PRIVATE_KEY) { console.warn('[ZentillAgent] No AGENT_PRIVATE_KEY — skipping sweep'); return }
     try {
       const account = privateKeyToAccount(process.env.AGENT_PRIVATE_KEY as `0x${string}`)
       const wc = createWalletClient({ chain: ARC_TESTNET_VIEM, transport: http(rpcUrl), account })
-      const hash = await wc.writeContract({ address: CONTRACT_ADDRESS, abi: ARCPAY_ABI, functionName: 'sweepToYield', args: [merchant] })
-      console.log(`[ArcPayAgent] sweepToYield tx: ${hash}`)
-    } catch (e) { console.error('[ArcPayAgent] sweep error:', e) }
+      const hash = await wc.writeContract({ address: CONTRACT_ADDRESS, abi: CORE_ABI, functionName: 'sweepToYield', args: [merchant] })
+      console.log(`[ZentillAgent] sweepToYield tx: ${hash}`)
+    } catch (e) { console.error('[ZentillAgent] sweep error:', e) }
   }, msUntilSweep)
 
   setTimeout(async () => {
-    if (!process.env.AGENT_PRIVATE_KEY) { console.warn('[ArcPayAgent] No AGENT_PRIVATE_KEY — skipping unsweep'); return }
+    if (!process.env.AGENT_PRIVATE_KEY) { console.warn('[ZentillAgent] No AGENT_PRIVATE_KEY — skipping unsweep'); return }
     try {
       const account = privateKeyToAccount(process.env.AGENT_PRIVATE_KEY as `0x${string}`)
       const wc = createWalletClient({ chain: ARC_TESTNET_VIEM, transport: http(rpcUrl), account })
-      const volume = await publicClient.readContract({ address: CONTRACT_ADDRESS, abi: ARCPAY_ABI, functionName: 'totalVolumeProcessed' }) as bigint
+      const volume = await publicClient.readContract({ address: CONTRACT_ADDRESS, abi: CORE_ABI, functionName: 'totalVolumeProcessed' }) as bigint
       const amount = volume / 2n
-      const hash = await wc.writeContract({ address: CONTRACT_ADDRESS, abi: ARCPAY_ABI, functionName: 'unsweepFromYield', args: [merchant, amount] })
-      console.log(`[ArcPayAgent] unsweepFromYield tx: ${hash}`)
-    } catch (e) { console.error('[ArcPayAgent] unsweep error:', e) }
+      const hash = await wc.writeContract({ address: CONTRACT_ADDRESS, abi: CORE_ABI, functionName: 'unsweepFromYield', args: [merchant, amount] })
+      console.log(`[ZentillAgent] unsweepFromYield tx: ${hash}`)
+    } catch (e) { console.error('[ZentillAgent] unsweep error:', e) }
   }, msUntilUnsweep)
 }
 
@@ -120,21 +120,21 @@ async function scheduleSweep(merchant: Address) {
 // ---------------------------------------------------------------------------
 async function watchPayments() {
   if (!CONTRACT_ADDRESS) {
-    console.warn('[ArcPayAgent] VITE_CONTRACT_ADDRESS not set — skipping event watch')
+    console.warn('[ZentillAgent] VITE_CONTRACT_ADDRESS not set — skipping event watch')
     return
   }
-  console.log(`[ArcPayAgent] Watching PaymentReceived on ${CONTRACT_ADDRESS}`)
+  console.log(`[ZentillAgent] Watching PaymentReceived on ${CONTRACT_ADDRESS}`)
   publicClient.watchContractEvent({
     address: CONTRACT_ADDRESS,
-    abi: ARCPAY_ABI,
+    abi: CORE_ABI,
     eventName: 'PaymentReceived',
     onLogs: (logs) => {
       for (const log of logs) {
         const a = log.args as { invoiceId: string; merchant: string; grossAmount: bigint; platformFee: bigint; netRevenue: bigint }
-        console.log(`[ArcPayAgent] Payment: invoice=${a.invoiceId} merchant=${a.merchant} gross=${a.grossAmount} fee=${a.platformFee} net=${a.netRevenue}`)
+        console.log(`[ZentillAgent] Payment: invoice=${a.invoiceId} merchant=${a.merchant} gross=${a.grossAmount} fee=${a.platformFee} net=${a.netRevenue}`)
       }
     },
-    onError: (err) => console.error('[ArcPayAgent] watch error:', err),
+    onError: (err) => console.error('[ZentillAgent] watch error:', err),
   })
 }
 
@@ -150,7 +150,7 @@ async function startServer() {
       if (req.method === 'OPTIONS') return new Response(null, { headers: cors })
 
       if (url.pathname === '/health') {
-        return new Response(JSON.stringify({ status: 'ok', agent: 'ArcPayAgent', chainId: ARC_TESTNET_CHAIN_ID }), { headers: cors })
+        return new Response(JSON.stringify({ status: 'ok', agent: 'ZentillAgent', chainId: ARC_TESTNET_CHAIN_ID }), { headers: cors })
       }
 
       if (url.pathname === '/fx-quote') {
@@ -168,16 +168,16 @@ async function startServer() {
       return new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers: cors })
     },
   })
-  console.log(`[ArcPayAgent] HTTP server listening on :${server.port}`)
+  console.log(`[ZentillAgent] HTTP server listening on :${server.port}`)
 }
 
 // ---------------------------------------------------------------------------
 // Bootstrap
 // ---------------------------------------------------------------------------
 ;(async () => {
-  console.log('[ArcPayAgent] Starting — chain:', chainFact.name, '| RPC:', proxyChains.includes(arcTestnetProxyKey) ? 'proxy' : 'public fallback')
+  console.log('[ZentillAgent] Starting — chain:', chainFact.name, '| RPC:', proxyChains.includes(arcTestnetProxyKey) ? 'proxy' : 'public fallback')
   for (const c of ['USD', 'EUR', 'NGN', 'ARS', 'GBP']) await fetchFxRate(c)
-  console.log('[ArcPayAgent] FX cache warmed')
+  console.log('[ZentillAgent] FX cache warmed')
   await watchPayments()
   await startServer()
   if (process.env.MERCHANT_ADDRESS) {

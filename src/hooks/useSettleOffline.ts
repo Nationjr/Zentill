@@ -5,11 +5,11 @@ import { toast } from 'sonner'
 import { getUsdc } from '@/onchain-facts'
 import { OfflineQueue, type OfflinePayload } from '../utils/offlineQueue'
 import { TxRecords } from '../utils/txRecords'
-import arcPayArtifact from '../../contracts/out/ArcPayCore.sol/ArcPayCore.json'
+import coreArtifact from '../../contracts/out/ArcPayCore.sol/ArcPayCore.json'
 
 const ARC_TESTNET_CHAIN_ID = 5042002
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const CONTRACT_ABI = arcPayArtifact.abi as any[]
+const CONTRACT_ABI = coreArtifact.abi as any[]
 
 // EIP-712 domain + types matching ArcPayCore.sol
 const EIP712_DOMAIN = {
