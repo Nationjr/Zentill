@@ -121,11 +121,6 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
         <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAA..." type="audio/wav" />
       </audio>
 
-      {/* Status bar */}
-      <div className="flex items-center justify-between px-1">
-        <div className="text-xs font-medium" style={{ color: 'var(--muted)' }}>Zentill POS</div>
-      </div>
-
       {/* Amount display */}
       <div
         className="rounded-2xl p-6 text-center"
