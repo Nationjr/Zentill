@@ -4,7 +4,7 @@ A USDC point-of-sale web app for merchants. Type an amount, show a QR code (or t
 
 Built with [Arc Studio](https://studio.arc.io)
 
-- Live app: https://arc-pay-global.vercel.app
+- Live app: https://zentill.vercel.app
 - Source: https://github.com/Nationjr/Zentill
 - Contract (Arc mainnet): [`0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC`](https://explorer.arc.io/address/0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC)
 

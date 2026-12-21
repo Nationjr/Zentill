@@ -21,7 +21,7 @@ Everything needed to build the deck in Google Slides, Canva or PowerPoint. Aim f
 
 | Item | Link |
 |---|---|
-| Live app | https://arc-pay-global.vercel.app |
+| Live app | https://zentill.vercel.app |
 | GitHub | https://github.com/Nationjr/Zentill |
 | Contract (Arc mainnet) | https://explorer.arc.io/address/0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC |
 
@@ -93,7 +93,7 @@ Everything needed to build the deck in Google Slides, Canva or PowerPoint. Aim f
 
 **On the slide**
 - `Live demo`
-- `arc-pay-global.vercel.app`
+- `zentill.vercel.app`
 - Three tiny chips at the bottom: `Charge` `Scan` `Refund`
 
 **What to show, in order** (see section 3 for the full script)

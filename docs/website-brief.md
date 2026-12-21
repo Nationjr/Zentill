@@ -13,7 +13,7 @@ Everything needed to design and write a marketing website for the app. Copy is r
 | Tagline options | "Pay like you're home." / "Scan. Pay. Done." / "The USDC point of sale." |
 | Category | Crypto point of sale, stablecoin payments, Progressive Web App |
 | Audience | Merchants (shops, market vendors, workshops, freelancers, restaurants); customers who hold USDC |
-| Live app | https://arc-pay-global.vercel.app |
+| Live app | https://zentill.vercel.app |
 | Source code | https://github.com/Nationjr/Zentill |
 | Network | Arc mainnet (chain ID 5042) |
 | Contract | `0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC` |

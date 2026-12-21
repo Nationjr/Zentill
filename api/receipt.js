@@ -56,7 +56,7 @@ export default async function handler(req, res) {
 
   // CORS — restrict to your own domain in production
   const allowedOrigins = [
-    'https://arc-pay-global.vercel.app',
+    'https://zentill.vercel.app',
     'https://arc-studio-aaf0a5eb8fa74de79967d7b1.vercel.app',
     'http://localhost:5173',
   ]

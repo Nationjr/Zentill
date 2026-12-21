@@ -1,6 +1,6 @@
 ## 🔗 Links
 
-Live Demo: https://arc-pay-global.vercel.app
+Live Demo: https://zentill.vercel.app
 GitHub: https://github.com/Nationjr/Zentill
 Factory Contract: None. Zentill uses a single contract, ArcPayCore, on Arc mainnet: 0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC
 Explorer: https://explorer.arc.io/address/0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC
@@ -104,7 +104,7 @@ Backend & Deployment:
 
 ## 🧪 How to Test
 
-1. Open https://arc-pay-global.vercel.app (on a phone, add it to the home screen to install it)
+1. Open https://zentill.vercel.app (on a phone, add it to the home screen to install it)
 2. Connect a wallet that holds a small amount of USDC on Arc mainnet
 3. Add Arc mainnet to your wallet if it is missing:
    - RPC: https://rpc.mainnet.arc.io

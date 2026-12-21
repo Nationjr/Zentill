@@ -123,7 +123,7 @@ Daniel scans, pays and the success screen flashes. He shakes the mechanic's hand
 > **VO (calm, confident, a little smile in the voice):** Zentill. Spend your USDC. Anywhere.
 
 **TAGLINE ON SCREEN:** *Pay like you're home.*
-**URL:** arc-pay-global.vercel.app
+**URL:** zentill.vercel.app
 
 ---
 
@@ -144,7 +144,7 @@ Daniel scans, pays and the success screen flashes. He shakes the mechanic's hand
 
 ## Production Notes
 
-- **Keep the app screens real.** Film the actual POS keypad, the QR and the green "Payment Received" screen from arc-pay-global.vercel.app. Record screen captures on a phone and drop them into the shots.
+- **Keep the app screens real.** Film the actual POS keypad, the QR and the green "Payment Received" screen from zentill.vercel.app. Record screen captures on a phone and drop them into the shots.
 - **Do not say "crypto" in the voiceover.** Say "USDC" and "your wallet". It keeps the tone mainstream.
 - **Show the email receipt buzz** at the end of Scene 4. It is a quick moment that proves the full flow.
 - **Casting:** the Nigerian lead's accent is a strength. Keep his lines natural and relaxed, slightly playful.

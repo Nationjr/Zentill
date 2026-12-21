@@ -14,7 +14,7 @@ Everything you need to plan, make and publish a 60 second animated video about t
 | Format | 1920 x 1080, 30 fps, MP4 (H.264). Also export 1080 x 1920 (9:16) for Reels and TikTok |
 | Voice | One calm, confident voiceover, plus burned-in captions |
 | Tone | Simple, warm, a little bold. Never technical |
-| Call to action | "Try it now: arc-pay-global.vercel.app" |
+| Call to action | "Try it now: zentill.vercel.app" |
 
 **Brand**
 - Colors: blue `#3d7cc9`, deep navy `#122d45`, white, soft grey `#f4f7fb`, success green `#22a06b`
@@ -35,7 +35,7 @@ Everything you need to plan, make and publish a 60 second animated video about t
 | 5 | 0:32-0:42 | A QR code with the logo in the middle pops up. A second phone slides in and scans it. Wallet icons orbit | QR draws in module by module, scan line sweeps | "A QR code appears instantly. Customers scan it with the wallet they already have." | `No app. No account.` |
 | 6 | 0:42-0:50 | USDC coins fly from the second phone to the first. Green check bursts. A receipt email flies out | Arc-shaped coin path, check pops, envelope floats away | "The payment lands in seconds. The app confirms it and emails a receipt." | `Confirmed. Receipt sent.` |
 | 7 | 0:50-0:55 | Analytics screen: a bar chart grows, history list, a small Refund chip | Bars rise, list rows slide in | "Track every sale, export your records, refund in one tap." | `Analytics. CSV. Refunds.` |
-| 8 | 0:55-1:00 | Logo returns centered. Tagline and URL fade in | Logo settles, text fades up | "Zentill. Accept USDC anywhere." | `arc-pay-global.vercel.app` |
+| 8 | 0:55-1:00 | Logo returns centered. Tagline and URL fade in | Logo settles, text fades up | "Zentill. Accept USDC anywhere." | `zentill.vercel.app` |
 
 **Optional beat (insert in scene 6 if you have 3 extra seconds):** two phones touching with a ripple, text `Android: tap to pay with NFC`.
 
