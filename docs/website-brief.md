@@ -14,7 +14,7 @@ Everything needed to design and write a marketing website for the app. Copy is r
 | Category | Crypto point of sale, stablecoin payments, Progressive Web App |
 | Audience | Merchants (shops, market vendors, workshops, freelancers, restaurants); customers who hold USDC |
 | Live app | https://arc-pay-global.vercel.app |
-| Source code | https://github.com/Nationjr/ArcPay-Global |
+| Source code | https://github.com/Nationjr/Zentill |
 | Network | Arc mainnet (chain ID 5042) |
 | Contract | `0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC` |
 | Contract on explorer | https://explorer.arc.io/address/0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC |

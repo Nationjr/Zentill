@@ -1,7 +1,7 @@
 ## 🔗 Links
 
 Live Demo: https://arc-pay-global.vercel.app
-GitHub: https://github.com/Nationjr/ArcPay-Global
+GitHub: https://github.com/Nationjr/Zentill
 Factory Contract: None. Zentill uses a single contract, ArcPayCore, on Arc mainnet: 0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC
 Explorer: https://explorer.arc.io/address/0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC
 
