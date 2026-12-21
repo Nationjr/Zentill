@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { HoldButton } from './HoldButton'
 import { motion } from 'framer-motion'
 import { ExternalLink, Loader2, RotateCcw } from 'lucide-react'
 import { erc20Abi, isAddress, parseAbiItem, parseEventLogs } from 'viem'
@@ -356,7 +357,7 @@ export function RefundDialog({ record, onClose, onChanged }: Props) {
 
         {canRefund && (
           <div className="text-[11px] mb-3" style={{ color: 'var(--subtle)' }}>
-            {running ? 'Confirm the transfer in your wallet...' : 'Your wallet will ask you to confirm 1 transfer. No fee is charged on refunds.'}
+            {running ? 'Confirm the transfer in your wallet...' : 'Hold the red button to refund. Your wallet will ask you to confirm 1 transfer. No fee is charged on refunds.'}
           </div>
         )}
 
@@ -370,15 +371,7 @@ export function RefundDialog({ record, onClose, onChanged }: Props) {
             {canRefund ? 'Cancel' : 'Close'}
           </button>
           {canRefund && (
-            <button
-              onClick={() => void run()}
-              disabled={running || looking || !customerValid}
-              className="flex-1 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50"
-              style={{ background: '#c0392b', color: '#fff' }}
-            >
-              {running ? <Loader2 size={14} className="animate-spin" /> : null}
-              {running ? 'Refunding' : 'Yes, refund'}
-            </button>
+            <HoldButton onConfirm={() => void run()} disabled={looking || !customerValid} busy={running} />
           )}
         </div>
       </motion.div>

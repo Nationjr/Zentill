@@ -1,10 +1,13 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Delete, QrCode, Settings, CheckCircle, ChevronDown, RefreshCw } from 'lucide-react'
+import { Delete, Settings, CheckCircle, RefreshCw } from 'lucide-react'
 import { useAccount, useWriteContract, useWaitForTransactionReceipt } from 'wagmi'
 import { getUsdc, buildTxExplorerUrl } from '@/onchain-facts'
 import { toast } from 'sonner'
 import { QRModal } from './QRModal'
+import { CurrencyMenu } from './CurrencyMenu'
+import { ChargeButton, type ChargeState } from './ChargeButton'
+import { SkeletonHandoff } from './ui/SkeletonHandoff'
 import { TxRecords } from '../utils/txRecords'
 import { useFxRates } from '../hooks/useFxRates'
 
@@ -26,9 +29,12 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
   const [display, setDisplay] = useState('0')
   const [currency, setCurrency] = useState<string>('USD')
   const [showQR, setShowQR] = useState(false)
+  const [chargeDone, setChargeDone] = useState(false)
+  const doneTimer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(doneTimer.current), [])
+  const chargeState: ChargeState = showQR ? 'waiting' : chargeDone ? 'done' : 'idle'
   const [invoiceId, setInvoiceId] = useState<`0x${string}` | null>(null)
   const [showSuccess, setShowSuccess] = useState(false)
-  const [currencyOpen, setCurrencyOpen] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const pendingTxRef = useRef<{ amount: number; fee: number; net: number; tax: number } | null>(null)
 
@@ -130,26 +136,7 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
         style={{ background: 'var(--surface-strong)', border: '1px solid var(--border)', backdropFilter: 'blur(12px)' }}
       >
         {/* Currency selector */}
-        <div className="relative inline-block mb-3">
-          <button
-            onClick={() => setCurrencyOpen(v => !v)}
-            className="flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-lg transition-colors"
-            style={{ background: 'var(--surface-muted)', color: 'var(--muted)' }}
-          >
-            {currency} <ChevronDown size={12} />
-          </button>
-          {currencyOpen && (
-            <div className="absolute top-full left-0 mt-1 z-10 rounded-xl shadow-lg overflow-hidden" style={{ background: 'var(--surface-strong)', border: '1px solid var(--border)' }}>
-              {Object.keys(fxRates).map(c => (
-                <button key={c} onClick={() => { setCurrency(c); setCurrencyOpen(false) }}
-                  className="block w-full text-left px-4 py-2 text-sm hover:bg-[var(--surface-muted)] transition-colors"
-                  style={{ color: c === currency ? 'var(--accent)' : 'var(--ink)' }}>
-                  {c}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <CurrencyMenu value={currency} options={Object.keys(fxRates)} onChange={setCurrency} />
 
         <div className="display text-5xl font-bold tabular-nums tracking-tight" style={{ color: 'var(--ink)', letterSpacing: '-0.04em' }}>
           {currency === 'USD' ? '$' : ''}{display}
@@ -158,15 +145,16 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
 
         {currency !== 'USD' && usdcAmount > 0 && (
           <div className="text-sm mt-1 tabular-nums" style={{ color: 'var(--muted)' }}>
-            ≈ ${usdcAmount.toFixed(2)} USDC
+            <SkeletonHandoff loading={fxStatus === 'loading'} minWidth={96} minHeight={20} radius={6}>
+              ≈ ${usdcAmount.toFixed(2)} USDC
+            </SkeletonHandoff>
           </div>
         )}
 
         {/* FX rate status indicator */}
-        <div className="flex items-center justify-center gap-1.5 mt-2">
-          {fxStatus === 'loading' && (
-            <><div className="w-2 h-2 rounded-full bg-gray-400 animate-pulse" /><span className="text-xs" style={{ color: 'var(--subtle)' }}>Loading rates…</span></>
-          )}
+        <div className="flex items-center justify-center mt-2">
+          <SkeletonHandoff loading={fxStatus === 'loading'} minWidth={150} minHeight={18} radius={6}>
+            <span className="inline-flex items-center gap-1.5">
           {fxStatus === 'live' && (
             <><div className="w-2 h-2 rounded-full bg-green-500" /><span className="text-xs" style={{ color: 'var(--subtle)' }}>Live rates {fxUpdatedAt ? `· ${fxUpdatedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}</span></>
           )}
@@ -176,6 +164,8 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
           {fxStatus === 'offline' && (
             <><div className="w-2 h-2 rounded-full bg-red-400" /><span className="text-xs" style={{ color: 'var(--subtle)' }}>Offline — using fallback rates</span><button onClick={fxRefresh} className="ml-1 hover:opacity-70 transition-opacity" title="Retry"><RefreshCw size={10} style={{ color: 'var(--muted)' }} /></button></>
           )}
+                    </span>
+          </SkeletonHandoff>
         </div>
 
         {feePreview.length > 0 && (
@@ -219,16 +209,13 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
         ))}
       </div>
 
-      {/* Charge button */}
-      <motion.button
-        whileTap={{ scale: 0.97 }}
-        onClick={handleCharge}
+      {/* Charge button: becomes the progress bar while a payment is awaited */}
+      <ChargeButton
+        state={chargeState}
+        label={`Charge $${usdcAmount > 0 ? usdcAmount.toFixed(2) : '0.00'} USDC`}
         disabled={parseFloat(display) <= 0}
-        className="w-full py-4 rounded-2xl text-white font-semibold text-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
-        style={{ background: 'var(--accent)' }}
-      >
-        <QrCode size={20} /> Charge ${usdcAmount > 0 ? usdcAmount.toFixed(2) : '0.00'} USDC
-      </motion.button>
+        onClick={handleCharge}
+      />
 
       {/* QR Modal */}
       {showQR && invoiceId && address && (
@@ -240,6 +227,9 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
           onSuccess={(txHash?: string, customer?: string, email?: string) => {
             setShowQR(false)
             setShowSuccess(true)
+            setChargeDone(true)
+            window.clearTimeout(doneTimer.current)
+            doneTimer.current = window.setTimeout(() => setChargeDone(false), 1500)
             const _pf = usdcAmount * 0.005 / 1.005
             const _ts = usdcAmount * taxBps / 10000
             const _ss = usdcAmount * supplierBps / 10000

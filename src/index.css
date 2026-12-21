@@ -49,3 +49,17 @@ body {
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+
+/* Skeleton shimmer used by SkeletonHandoff */
+.zt-skeleton {
+  background: linear-gradient(90deg, rgba(18, 45, 69, 0.07) 0%, rgba(18, 45, 69, 0.17) 45%, rgba(18, 45, 69, 0.07) 90%);
+  background-size: 220% 100%;
+  animation: zt-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes zt-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zt-skeleton { animation: none; }
+}

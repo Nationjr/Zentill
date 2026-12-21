@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { Download, TrendingUp, DollarSign, FileText, BarChart2, ExternalLink, RotateCcw } from 'lucide-react'
 import { RefundDialog } from './RefundDialog'
+import { ExpandableSearch } from './ExpandableSearch'
+import { SkeletonHandoff } from './ui/SkeletonHandoff'
 import { useAccount, useReadContract } from 'wagmi'
 import { Amount } from '@/onchain-money'
 import { TxRecords, getRefunds, refundSummary, type TxRecord } from '../utils/txRecords'
@@ -18,6 +20,8 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
   const [todayDateStr] = useState(() => new Date().toDateString())
   const [refundTarget, setRefundTarget] = useState<TxRecord | null>(null)
   const [filter, setFilter] = useState<'all' | 'refunded'>('all')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [query, setQuery] = useState('')
   // Re-read from localStorage on every mount so new transactions appear immediately
   const [records, setRecords] = useState<TxRecord[]>([])
 
@@ -33,39 +37,39 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
     }
   }, [])
 
-  const { data: totalVolume } = useReadContract({
+  const { data: totalVolume, isLoading: loadVolume } = useReadContract({
     address: contractAddress ?? undefined,
     abi: contractAbi as never[],
     functionName: 'totalVolumeProcessed',
     chainId: ARC_CHAIN_ID,
     query: { enabled: !!contractAddress, refetchInterval: 10_000, refetchOnWindowFocus: true },
-  }) as { data: bigint | undefined }
+  }) as { data: bigint | undefined; isLoading: boolean }
 
-  const { data: totalFees } = useReadContract({
+  const { data: totalFees, isLoading: loadFees } = useReadContract({
     address: contractAddress ?? undefined,
     abi: contractAbi as never[],
     functionName: 'totalPlatformFeesCollected',
     chainId: ARC_CHAIN_ID,
     query: { enabled: !!contractAddress, refetchInterval: 10_000, refetchOnWindowFocus: true },
-  }) as { data: bigint | undefined }
+  }) as { data: bigint | undefined; isLoading: boolean }
 
-  const { data: liquidBalance } = useReadContract({
+  const { data: liquidBalance, isLoading: loadLiquid } = useReadContract({
     address: contractAddress ?? undefined,
     abi: contractAbi as never[],
     functionName: 'merchantLiquidBalance',
     args: address ? [address] : undefined,
     chainId: ARC_CHAIN_ID,
     query: { enabled: !!contractAddress && !!address, refetchInterval: 10_000, refetchOnWindowFocus: true },
-  }) as { data: bigint | undefined }
+  }) as { data: bigint | undefined; isLoading: boolean }
 
-  const { data: taxReserve } = useReadContract({
+  const { data: taxReserve, isLoading: loadTax } = useReadContract({
     address: contractAddress ?? undefined,
     abi: contractAbi as never[],
     functionName: 'merchantTaxReserve',
     args: address ? [address] : undefined,
     chainId: ARC_CHAIN_ID,
     query: { enabled: !!contractAddress && !!address, refetchInterval: 10_000, refetchOnWindowFocus: true },
-  }) as { data: bigint | undefined }
+  }) as { data: bigint | undefined; isLoading: boolean }
 
   const [lastRefresh, setLastRefresh] = useState<Date | null>(null)
   useEffect(() => {  // eslint-disable-line react/set-state-in-effect
@@ -95,9 +99,19 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
 
   const reloadRecords = () => setRecords(TxRecords.getAll())
 
-  const shown = filter === 'refunded'
+  const byFilter = filter === 'refunded'
     ? records.filter(r => { const sm = refundSummary(r); return sm.refunded > 0 || sm.pending > 0 })
     : records
+
+  // Search matches the invoice, transaction hash, customer wallet, amount, date and refund notes
+  const searchText = (r: TxRecord) => [
+    r.invoiceId, r.txHash ?? '', r.customer ?? '', r.amount.toFixed(2),
+    new Date(r.timestamp).toLocaleString(),
+    ...getRefunds(r).map(e => e.note ?? ''),
+  ].join(' ').toLowerCase()
+  const q = query.trim().toLowerCase()
+  const shown = q ? byFilter.filter(r => searchText(r).includes(q)) : byFilter
+  const toggleSearch = (open: boolean) => { setSearchOpen(open); if (!open) setQuery('') }
 
   const csvCell = (v: string | number) => {
     const t = String(v)
@@ -134,10 +148,10 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
   }
 
   const stats = [
-    { icon: DollarSign, label: 'Total Volume', value: totalVolume !== undefined ? fmt(totalVolume) : `$${dailyTotal.toFixed(2)}`, sub: 'All-time onchain' },
-    { icon: TrendingUp, label: 'Net Revenue', value: fmt(liquidBalance), sub: 'Your liquid balance' },
-    { icon: FileText, label: 'Tax Reserve', value: fmt(taxReserve), sub: 'Collected for taxes' },
-    { icon: BarChart2, label: 'Platform Fees', value: totalFees !== undefined ? fmt(totalFees) : `$${dailyFees.toFixed(4)}`, sub: '0.5% collected all-time' },
+    { icon: DollarSign, label: 'Total Volume', value: totalVolume !== undefined ? fmt(totalVolume) : `$${dailyTotal.toFixed(2)}`, sub: 'All-time onchain', loading: loadVolume },
+    { icon: TrendingUp, label: 'Net Revenue', value: fmt(liquidBalance), sub: 'Your liquid balance', loading: loadLiquid },
+    { icon: FileText, label: 'Tax Reserve', value: fmt(taxReserve), sub: 'Collected for taxes', loading: loadTax },
+    { icon: BarChart2, label: 'Platform Fees', value: totalFees !== undefined ? fmt(totalFees) : `$${dailyFees.toFixed(4)}`, sub: '0.5% collected all-time', loading: loadFees },
     { icon: RotateCcw, label: 'Total Refunded', value: `$${totalRefundedAll.toFixed(2)}`, sub: 'All time, from this device', wide: true },
   ]
 
@@ -157,7 +171,7 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 gap-3">
-        {stats.map(({ icon: Icon, label, value, sub, wide }) => (
+        {stats.map(({ icon: Icon, label, value, sub, wide, loading }) => (
           <div key={label} className={`rounded-2xl p-4${wide ? ' col-span-2' : ''}`} style={{ background: 'var(--surface-strong)', border: '1px solid var(--border)' }}>
             <div className="flex items-center gap-2 mb-2">
               <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'var(--surface-muted)' }}>
@@ -165,7 +179,9 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
               </div>
               <span className="text-xs font-medium" style={{ color: 'var(--muted)' }}>{label}</span>
             </div>
-            <div className="display text-xl font-bold tabular-nums" style={{ color: 'var(--ink)' }}>{value}</div>
+            <div className="display text-xl font-bold tabular-nums" style={{ color: 'var(--ink)' }}>
+              <SkeletonHandoff loading={!!loading} minWidth={84} minHeight={28} radius={8}>{value}</SkeletonHandoff>
+            </div>
             <div className="text-xs mt-0.5" style={{ color: 'var(--subtle)' }}>{sub}</div>
           </div>
         ))}
@@ -195,7 +211,7 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
             {shown.length} {filter === 'refunded' ? 'refunded' : 'total'}
           </span>
         </div>
-        <div className="px-5 pb-3 flex gap-2">
+        <ExpandableSearch open={searchOpen} onOpenChange={toggleSearch} value={query} onChange={setQuery} placeholder="Search hash, wallet, amount, notes">
           {([['all', 'All sales'], ['refunded', 'Refunded only']] as const).map(([id, label]) => (
             <button
               key={id}
@@ -208,10 +224,10 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
               {label}
             </button>
           ))}
-        </div>
+        </ExpandableSearch>
         {shown.length === 0 ? (
           <div className="px-5 pb-5 text-sm" style={{ color: 'var(--muted)' }}>
-            {filter === 'refunded' ? 'No refunded sales yet.' : 'No transactions yet. Complete a payment to see it here.'}
+            {q ? 'No transactions match your search.' : filter === 'refunded' ? 'No refunded sales yet.' : 'No transactions yet. Complete a payment to see it here.'}
           </div>
         ) : (
           <div className="divide-y" style={{ borderColor: 'var(--border)' }}>

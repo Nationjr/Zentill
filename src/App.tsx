@@ -3,7 +3,8 @@ import { useState, useEffect } from 'react'
 import { ConnectKitButton } from 'connectkit'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SplashScreen } from './components/SplashScreen'
-import { ShoppingBag, BarChart2 } from 'lucide-react'
+import { ShoppingBag, BarChart2, Settings as SettingsIcon } from 'lucide-react'
+import { TabBar, type TabItem } from './components/TabBar'
 import { POSKeypad } from './components/POSKeypad'
 import { SettingsPanel } from './components/SettingsPanel'
 import { AnalyticsTab } from './components/AnalyticsTab'
@@ -33,13 +34,17 @@ const defaultSettings: AppSettings = {
   merchantFeeRecipient: '',
 }
 
-type Tab = 'pos' | 'analytics'
-type View = 'main' | 'settings'
+type Tab = 'pos' | 'analytics' | 'settings'
+
+const TABS: readonly TabItem<Tab>[] = [
+  { id: 'pos', icon: ShoppingBag, label: 'POS' },
+  { id: 'analytics', icon: BarChart2, label: 'Analytics' },
+  { id: 'settings', icon: SettingsIcon, label: 'Settings' },
+]
 
 export default function App() {
   const [splash, setSplash] = useState(true)
   const [tab, setTab] = useState<Tab>('pos')
-  const [view, setView] = useState<View>('main')
 
   useEffect(() => {
     const t = setTimeout(() => setSplash(false), 2500)
@@ -76,9 +81,9 @@ export default function App() {
       {/* Content */}
       <main className="flex-1 px-4 pt-5">
         <AnimatePresence mode="wait">
-          {view === 'settings' ? (
+          {tab === 'settings' ? (
             <motion.div key="settings" initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -40, opacity: 0 }} transition={{ duration: 0.2 }}>
-              <SettingsPanel settings={settings} onSave={saveSettings} onBack={() => setView('main')} />
+              <SettingsPanel settings={settings} onSave={saveSettings} onBack={() => setTab('pos')} />
             </motion.div>
           ) : tab === 'pos' ? (
             <motion.div key="pos" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
@@ -88,7 +93,7 @@ export default function App() {
                 supplierAddress={settings.supplierAddress}
                 taxBps={settings.taxBps}
                 supplierBps={settings.supplierBps}
-                onNavigateSettings={() => setView('settings')}
+                onNavigateSettings={() => setTab('settings')}
               />
             </motion.div>
           ) : (
@@ -100,27 +105,7 @@ export default function App() {
       </main>
 
       {/* Bottom nav */}
-      {view === 'main' && (
-        <nav className="sticky bottom-0 flex items-center px-6 py-3 gap-2 z-10" style={{ background: 'var(--surface-strong)', borderTop: '1px solid var(--border)', backdropFilter: 'blur(12px)' }}>
-          {([
-            { id: 'pos', icon: ShoppingBag, label: 'POS' },
-            { id: 'analytics', icon: BarChart2, label: 'Analytics' },
-          ] as const).map(({ id, icon: Icon, label }) => (
-            <button
-              key={id}
-              onClick={() => setTab(id)}
-              className="flex-1 flex flex-col items-center gap-1 py-2 rounded-xl transition-colors text-xs font-medium"
-              style={{
-                color: tab === id ? 'var(--accent)' : 'var(--muted)',
-                background: tab === id ? 'rgba(18,45,69,0.07)' : 'transparent',
-              }}
-            >
-              <Icon size={20} />
-              {label}
-            </button>
-          ))}
-        </nav>
-      )}
+      <TabBar tabs={TABS} active={tab} onChange={setTab} />
     </div>
     <InstallPWA />
     </>

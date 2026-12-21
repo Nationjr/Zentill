@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { WaitingSweep } from './ChargeButton'
 import { motion } from 'framer-motion'
 import { X, Copy, CheckCircle, ExternalLink, Loader2, Wifi } from 'lucide-react'
 import { useWatchContractEvent } from 'wagmi'
@@ -380,9 +381,12 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
 
         {/* Waiting indicator / detected state */}
         {!detected ? (
-          <div className="flex items-center justify-center gap-2 py-2">
-            <Loader2 size={14} className="animate-spin" style={{ color: 'var(--muted)' }} />
-            <span className="text-xs" style={{ color: 'var(--muted)' }}>Waiting for payment…</span>
+          <div className="relative h-11 overflow-hidden rounded-xl" style={{ background: 'var(--surface-muted)' }} role="status" aria-live="polite">
+            <WaitingSweep />
+            <div className="absolute inset-0 flex items-center justify-center gap-2">
+              <Loader2 size={14} className="animate-spin" style={{ color: 'var(--muted)' }} />
+              <span className="text-xs font-medium" style={{ color: 'var(--ink)' }}>Waiting for payment…</span>
+            </div>
           </div>
         ) : (
           <div className="rounded-xl p-3 text-center space-y-1"
