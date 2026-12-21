@@ -1,4 +1,4 @@
-# ArcPay Global: 6-Slide Demo Deck Guide
+# Zentill: 6-Slide Demo Deck Guide
 
 Everything needed to build the deck in Google Slides, Canva or PowerPoint. Aim for a 5 minute talk: about 50 seconds per slide.
 
@@ -36,12 +36,12 @@ Everything needed to build the deck in Google Slides, Canva or PowerPoint. Aim f
 **Layout:** Full blue background. Centered logo (the USDC circle), the name under it, the tagline under that.
 
 **On the slide**
-- Title: `ArcPay Global`
+- Title: `Zentill`
 - Tagline: `Accept USDC anywhere. Scan, pay, done.`
 - Small line at the bottom: `USDC point of sale on Arc | Live on mainnet`
 
 **Speaker notes**
-> "Imagine walking into any shop in any country and paying with the money already in your wallet. No card, no exchange, no app for the customer. That is ArcPay Global: a USDC point of sale that runs on a phone."
+> "Imagine walking into any shop in any country and paying with the money already in your wallet. No card, no exchange, no app for the customer. That is Zentill: a USDC point of sale that runs on a phone."
 
 **Visual:** The logo only. Keep it clean.
 
@@ -73,9 +73,10 @@ Everything needed to build the deck in Google Slides, Canva or PowerPoint. Aim f
 
 **On the slide**
 1. `Merchant keys in the amount` (screenshot: POS keypad with USD and the live USDC line)
-2. `Customer scans the QR with any wallet` (screenshot: checkout QR with the ArcPay logo in the middle)
+2. `Customer scans the QR with any wallet` (screenshot: checkout QR with the Zentill logo in the middle)
 3. `Payment detected. Receipt sent.` (screenshot: green "Payment Received" screen)
 - Footer: `No terminal. No customer app. Works with MetaMask, Trust, Rabby, Coinbase Wallet, OKX.`
+- Feature strip under the three steps (six small chips): `5 currencies` `QR + NFC` `Auto-detect` `Email receipts` `Analytics` `One-tap refunds`
 
 **Speaker notes**
 > "The merchant types the amount, in dollars or a local currency. A QR appears instantly. The customer scans it with whatever wallet they already own. The moment the USDC lands, the app confirms it and emails a receipt. On Android the merchant can tap phones over NFC instead."
@@ -142,6 +143,56 @@ Everything needed to build the deck in Google Slides, Canva or PowerPoint. Aim f
 
 **Speaker notes**
 > "Today a merchant can accept USDC with nothing but a phone. Next we are bringing every payment through the contract for automatic fee splits and making refunds even smoother. Everything is live: scan the QR on this slide and try it."
+
+---
+
+## 1b. App functionality (what the app does today)
+
+Use this as your source of truth for slides 3, 4 and 5. Anything not listed here, do not claim.
+
+### Merchant side
+
+| Area | What it does |
+|---|---|
+| Wallet | Connect any browser wallet. The connected wallet is the merchant wallet that receives payments. |
+| Keypad and pricing | Key in an amount in USD, EUR, GBP, NGN or ARS. The USDC equivalent shows live under the amount, with a Live / Stale / Offline rate indicator (rates are checked every 60 seconds; the rate source itself updates daily). |
+| Fee preview | The 0.5% fee is added on top. The screen shows what you receive, the fee, and what the customer pays. |
+| Settings | Tax percentage, supplier address and share, and the merchant fee address. |
+| Checkout QR | Tap Charge and a QR appears at once, with the Zentill logo in the middle. Two modes: **Address** (works in every wallet; the customer picks USDC and types the amount) and **Pre-filled** (amount included; works in wallets that read payment links, such as MetaMask, Trust and Coinbase Wallet). |
+| Tips and receipt | Optional tip buttons update the pre-filled QR. The merchant can type the customer's email to send a receipt. Copy-address button included. |
+| NFC tap | On Android Chrome, one tap arms NFC and the customer taps their phone to open their wallet with the address filled in. |
+| Auto-detection | The app watches Arc for the incoming USDC transfer and shows a "Payment Received" screen with an OK button. |
+| Mark as paid | A manual fallback on the Address tab, for when the merchant has confirmed the money arrived. |
+| Email receipt | A clean HTML receipt with amount, fee breakdown, time and an Arc Explorer link. |
+| Analytics | Stat cards (volume, net revenue, tax reserve, platform fees), a Today summary, a transaction history with explorer links, and CSV export. |
+| Refunds | A **Refund** button on every transaction. A small window asks "Are you sure?", then sends back the full amount the customer paid with no fee, in one wallet confirmation. The sale then shows "Refunded". |
+| Install | Works as an installable app (PWA) with a splash screen. |
+
+### Customer side
+
+- Scan with any wallet that holds USDC on Arc. No app, no account, no signup.
+- Optional emailed receipt.
+
+### Under the hood
+
+- Arc mainnet (chain ID 5042). USDC is both the payment token and the gas token.
+- A Solidity contract, `ArcPayCore`, handles payment splits, roles and withdrawals for payments routed through it.
+- React, wagmi and viem frontend. Email receipts go out through a serverless function.
+
+### Limits to be honest about
+
+- Transaction history is stored on the merchant's own device, so it does not sync across devices.
+- QR payments are wallet-to-wallet. The onchain stat cards and fee split only apply to payments routed through the contract.
+- NFC is Android Chrome only. Some exchange-app scanners (Binance, Bybit) cannot read the QR; use a self-custody wallet.
+- Five currencies today.
+
+### Which slide uses what
+
+| Slide | Functionality to feature |
+|---|---|
+| 3 The solution | Keypad, QR, auto-detection, receipt, NFC |
+| 4 Live demo | Charge, scan, success, receipt, Analytics, Refund |
+| 5 How it is built | Arc mainnet, contract, wallet detection, serverless receipt |
 
 ---
 

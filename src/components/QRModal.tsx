@@ -147,7 +147,7 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
       ctx.arc(cx, cy, badge / 2 + pad, 0, Math.PI * 2)
       ctx.fill()
 
-      // Blue disc with white ring (ArcPay / USDC mark)
+      // Blue disc with white ring (Zentill / USDC mark)
       ctx.fillStyle = '#3d7cc9'
       ctx.beginPath()
       ctx.arc(cx, cy, badge / 2, 0, Math.PI * 2)

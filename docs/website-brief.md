@@ -1,4 +1,4 @@
-# ArcPay Global: Website Brief
+# Zentill: Website Brief
 
 Everything needed to design and write a marketing website for the app. Copy is ready to paste.
 
@@ -8,7 +8,7 @@ Everything needed to design and write a marketing website for the app. Copy is r
 
 | Item | Value |
 |---|---|
-| Product name | ArcPay Global (app header: ArcPay Global POS) |
+| Product name | Zentill (app header: Zentill POS) |
 | One-line pitch | Accept USDC payments with a QR code or phone tap. No terminal, no customer app. |
 | Tagline options | "Pay like you're home." / "Scan. Pay. Done." / "The USDC point of sale." |
 | Category | Crypto point of sale, stablecoin payments, Progressive Web App |
@@ -30,7 +30,7 @@ Everything needed to design and write a marketing website for the app. Copy is r
 | Deep navy | `#122d45` (QR modules, headings) |
 | White | `#ffffff` |
 | Style | Clean, flat, lots of white space, rounded corners, soft shadows |
-| Logo | Blue circle with white ring, USDC side arcs and a dollar sign. Wordmark: "ArcPay Global" in a light geometric sans (Montserrat style). |
+| Logo | Blue circle with white ring, USDC side arcs and a dollar sign. Wordmark: "Zentill" in a light geometric sans (Montserrat style). |
 | Logo files | `public/icon.svg`, `public/icon-192.png`, `public/icon-512.png` |
 | Motion | Spring scale-in for the logo, expanding pulse rings, fade-up text (as in the app splash screen) |
 
@@ -57,14 +57,14 @@ Suggested fonts: Montserrat (headings), Inter (body).
 
 ### Hero
 **Headline:** Accept USDC in seconds. No terminal. No app for your customer.
-**Subhead:** Key in an amount, show the QR, get paid. ArcPay Global turns any phone or tablet into a USDC point of sale on Arc.
+**Subhead:** Key in an amount, show the QR, get paid. Zentill turns any phone or tablet into a USDC point of sale on Arc.
 **Buttons:** [Launch the app] [View on GitHub]
 **Visual:** phone mockup showing the keypad, with a QR modal overlapping.
 
 ### How it works
-1. **Key in the amount.** Type the charge in your local currency. ArcPay shows the live USDC equivalent.
+1. **Key in the amount.** Type the charge in your local currency. Zentill shows the live USDC equivalent.
 2. **Show the QR.** It appears instantly. No wallet prompt, no waiting. Android merchants can tap phones instead.
-3. **Get paid.** The customer scans with any wallet and sends USDC. ArcPay detects the payment onchain and confirms on your screen. An email receipt goes out automatically.
+3. **Get paid.** The customer scans with any wallet and sends USDC. Zentill detects the payment onchain and confirms on your screen. An email receipt goes out automatically.
 
 ### Features (grid)
 | Title | Text |
@@ -112,7 +112,7 @@ Suggested fonts: Montserrat (headings), Inter (body).
 
 ### Final call to action
 **Headline:** Ready to get paid in USDC?
-**Button:** Launch ArcPay Global
+**Button:** Launch Zentill
 
 ### Footer
 Links: App, GitHub, Contract on explorer, Arc, Circle. Line: "Built on Arc with USDC."
@@ -134,7 +134,7 @@ Links: App, GitHub, Contract on explorer, Arc, Circle. Line: "Built on Arc with 
 
 | Item | Value |
 |---|---|
-| Title tag | ArcPay Global: Accept USDC Payments with a QR Code |
+| Title tag | Zentill: Accept USDC Payments with a QR Code |
 | Meta description | Turn any phone into a USDC point of sale. Instant QR and NFC checkout, live currency conversion, email receipts and analytics, on Arc. |
 | Keywords | USDC point of sale, crypto POS, accept USDC, QR crypto payments, Arc blockchain, stablecoin payments |
 | Social card title | Accept USDC in seconds |

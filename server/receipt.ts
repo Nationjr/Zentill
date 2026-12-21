@@ -26,7 +26,7 @@ function buildHtml(r: ReceiptPayload): string {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>ArcPay Receipt</title>
+<title>Zentill Receipt</title>
 </head>
 <body style="margin:0;padding:0;background:#f4f6f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:40px 16px;">
@@ -37,7 +37,7 @@ function buildHtml(r: ReceiptPayload): string {
       <tr>
         <td style="background:#122d45;padding:32px 32px 24px;text-align:center;">
           <div style="display:inline-block;background:rgba(255,255,255,0.15);border-radius:12px;padding:10px 18px;">
-            <span style="color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-0.5px;">ArcPay Global POS</span>
+            <span style="color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-0.5px;">Zentill POS</span>
           </div>
           <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:10px;">Payment Receipt</div>
         </td>
@@ -112,7 +112,7 @@ function buildHtml(r: ReceiptPayload): string {
       <tr>
         <td style="padding:28px 32px 32px;text-align:center;border-top:1px solid #f3f4f6;margin-top:20px;">
           <div style="color:#9ca3af;font-size:12px;line-height:1.6;">
-            This receipt was generated automatically by ArcPay Global POS.<br/>
+            This receipt was generated automatically by Zentill POS.<br/>
             ${r.txHash && r.txHash !== 'qr-payment'
               ? `Transaction hash: <span style="font-family:monospace;font-size:11px;">${r.txHash.slice(0, 18)}…</span>`
               : `Payment method: <span style="font-size:11px;">QR wallet transfer</span>`
@@ -130,7 +130,7 @@ function buildHtml(r: ReceiptPayload): string {
 
 export async function sendReceipt(payload: ReceiptPayload): Promise<void> {
   const { error } = await resend.emails.send({
-    from: 'ArcPay Global POS <receipts@resend.dev>',
+    from: 'Zentill POS <receipts@resend.dev>',
     to: [payload.email],
     subject: `Receipt — $${payload.amount.toFixed(2)} USDC payment confirmed`,
     html: buildHtml(payload),

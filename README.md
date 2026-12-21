@@ -1,4 +1,4 @@
-# ArcPay Global POS
+# Zentill POS
 
 A USDC point-of-sale web app for merchants. Type an amount, show a QR code (or tap phones over NFC on Android), and get paid from any wallet that holds USDC on Arc. No card terminal and no customer app.
 
@@ -12,7 +12,7 @@ Built with [Arc Studio](https://studio.arc.io)
 
 **Merchant**
 - Connect a wallet and key in an amount in USD, EUR, GBP, NGN or ARS. The USDC equivalent is shown using market rates checked every 60 seconds, with a live, stale or offline indicator.
-- A checkout QR appears instantly, with the ArcPay logo in the middle. Two modes: **Address** (works in every wallet; the customer enters the amount) and **Pre-filled** (amount included; works in MetaMask, Trust Wallet and Coinbase Wallet).
+- A checkout QR appears instantly, with the Zentill logo in the middle. Two modes: **Address** (works in every wallet; the customer enters the amount) and **Pre-filled** (amount included; works in MetaMask, Trust Wallet and Coinbase Wallet).
 - On Android Chrome, accept payment with an **NFC tap** instead of the QR.
 - The app watches the chain, detects the incoming USDC transfer and shows a "Payment Received" screen.
 - Optionally enter the customer's email before charging to send an HTML **receipt** with an explorer link.
@@ -137,7 +137,7 @@ To use your own contract, deploy it to Arc and replace `CONTRACT_ADDRESS` in `sr
 
 ## Install as an app
 
-- **Android (Chrome):** tap the Install ArcPay App button, or menu, then Add to Home screen.
+- **Android (Chrome):** tap the Install Zentill App button, or menu, then Add to Home screen.
 - **iPhone (Safari):** Share, then Add to Home Screen.
 
 ## Mainnet notice

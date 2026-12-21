@@ -68,7 +68,7 @@ export default function App() {
           <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md" style={{ background: 'var(--accent)' }}>
             <TokenUSDC variant="mono" size={24} className="brightness-[100]" style={{ filter: 'invert(1)' }} />
           </div>
-          <span className="font-extrabold text-base tracking-tight" style={{ color: 'var(--ink)', fontSize: '1.05rem' }}>ArcPay Global POS</span>
+          <span className="font-extrabold text-base tracking-tight" style={{ color: 'var(--ink)', fontSize: '1.05rem' }}>Zentill POS</span>
         </div>
         <ConnectKitButton />
       </header>

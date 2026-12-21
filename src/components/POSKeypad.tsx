@@ -118,7 +118,7 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
 
       {/* Status bar */}
       <div className="flex items-center justify-between px-1">
-        <div className="text-xs font-medium" style={{ color: 'var(--muted)' }}>ArcPay POS</div>
+        <div className="text-xs font-medium" style={{ color: 'var(--muted)' }}>Zentill POS</div>
         <button onClick={onNavigateSettings} className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors p-1 rounded-lg hover:bg-[var(--surface-muted)]">
           <Settings size={16} />
         </button>

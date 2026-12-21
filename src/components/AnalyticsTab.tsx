@@ -115,7 +115,7 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
   }
 
   const exportCSV = () => {
-    downloadCsv(`arcpay_export_${Date.now()}.csv`, [
+    downloadCsv(`zentill_export_${Date.now()}.csv`, [
       ['Invoice ID', 'Tx Hash', 'Amount USDC', 'Platform Fee', 'Net Revenue', 'Tax Reserve', 'Timestamp', 'Customer', 'Refunded USDC', 'Refund Tx'],
       ...records.map(r => [r.invoiceId, r.txHash ?? '', r.amount.toFixed(6), r.fee.toFixed(6), r.net.toFixed(6), r.tax.toFixed(6), new Date(r.timestamp).toISOString(), r.customer ?? '', refundSummary(r).refunded.toFixed(6), getRefunds(r).filter(e => e.status === 'confirmed' && e.txHash).map(e => e.txHash).join(' ')]),
     ])
@@ -123,7 +123,7 @@ export function AnalyticsTab({ contractAddress, contractAbi }: Props) {
 
   // One row per refund
   const exportRefundsCSV = () => {
-    downloadCsv(`arcpay_refunds_${Date.now()}.csv`, [
+    downloadCsv(`zentill_refunds_${Date.now()}.csv`, [
       ['Invoice ID', 'Sale Tx Hash', 'Sale Amount USDC', 'Refund Amount USDC', 'Items / Reason', 'Refund Tx', 'Refund Time', 'Customer', 'Receipt Emailed'],
       ...records.flatMap(r =>
         getRefunds(r)

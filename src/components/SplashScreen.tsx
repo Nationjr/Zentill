@@ -88,7 +88,7 @@ export function SplashScreen() {
             fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
           }}
         >
-          ArcPay Global
+          Zentill
         </div>
       </motion.div>
 

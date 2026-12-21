@@ -1,4 +1,4 @@
-# ArcPay Global POS
+# Zentill POS
 
 > Built with Arc Studio - money-powered apps in minutes
 
@@ -14,7 +14,8 @@ Full-stack USDC Point of Sale dApp on Arc. Merchants enter amounts, generate QR 
 
 | Contract | Chain | Address |
 |---|---|---|
-| ArcPayCore | Arc Testnet (5042002) | 0x11d55c6730d153ae511c84da12d0418cae384bc5 |
+| ArcPayCore | Arc Mainnet (5042) | 0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC |
+| ArcPayCore (testnet, deprecated) | Arc Testnet (5042002) | 0x11d55c6730d153ae511c84da12d0418cae384bc5 |
 | ArcPayCore (v1, deprecated) | Arc Testnet (5042002) | 0x5c544a347bb7811dcfde600204d42b118c774d58 |
 
 ## Platform Fee Recipient

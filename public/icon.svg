@@ -25,11 +25,11 @@
     font-size="96" font-weight="bold"
     fill="white">$</text>
 
-  <!-- ArcPay Global text -->
-  <text x="256" y="430"
+  <!-- Zentill text -->
+  <text x="256" y="446"
     text-anchor="middle"
     font-family="Arial, Helvetica, sans-serif"
-    font-size="54" font-weight="300"
-    letter-spacing="1"
-    fill="white">ArcPay Global</text>
+    font-size="84" font-weight="bold"
+    letter-spacing="2"
+    fill="white">Zentill</text>
 </svg>

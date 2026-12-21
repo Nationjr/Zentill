@@ -103,7 +103,7 @@ export default async function handler(req, res) {
     try {
       const transporter = getTransporter()
       await transporter.sendMail({
-        from: `ArcPay Global POS <${process.env.GMAIL_USER}>`,
+        from: `Zentill POS <${process.env.GMAIL_USER}>`,
         to: sanitize(body.email, 254),
         subject: `Refund receipt: $${refundAmount.toFixed(2)} USDC refunded`,
         html: buildRefundHtml({
@@ -141,7 +141,7 @@ export default async function handler(req, res) {
   try {
     const transporter = getTransporter()
     await transporter.sendMail({
-      from: `ArcPay Global POS <${process.env.GMAIL_USER}>`,
+      from: `Zentill POS <${process.env.GMAIL_USER}>`,
       to: email,
       subject: `Receipt — $${amount.toFixed(2)} USDC payment confirmed`,
       html: buildHtml({ email, invoiceId, txHash, amount, fee, net, timestamp, explorerBase }),
@@ -159,14 +159,14 @@ function buildHtml({ invoiceId, txHash, amount, fee, net, timestamp, explorerBas
 
   return `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"/><title>ArcPay Receipt</title></head>
+<head><meta charset="UTF-8"/><title>Zentill Receipt</title></head>
 <body style="margin:0;padding:0;background:#f4f6f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:40px 16px;">
   <tr><td align="center">
     <table width="100%" style="max-width:480px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);">
       <tr><td style="background:#122d45;padding:32px 32px 24px;text-align:center;">
         <div style="display:inline-block;background:rgba(255,255,255,0.15);border-radius:12px;padding:10px 18px;">
-          <span style="color:#fff;font-size:18px;font-weight:700;">ArcPay Global POS</span>
+          <span style="color:#fff;font-size:18px;font-weight:700;">Zentill POS</span>
         </div>
         <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:10px;">Payment Receipt</div>
       </td></tr>
@@ -199,7 +199,7 @@ function buildHtml({ invoiceId, txHash, amount, fee, net, timestamp, explorerBas
       </td></tr>
       <tr><td style="padding:28px 32px 32px;text-align:center;border-top:1px solid #f3f4f6;margin-top:20px;">
         <div style="color:#9ca3af;font-size:12px;line-height:1.6;">
-          This receipt was generated automatically by ArcPay Global POS.<br/>
+          This receipt was generated automatically by Zentill POS.<br/>
           ${hasRealHash ? `Tx: <span style="font-family:monospace;font-size:11px;">${txHash.slice(0,18)}&#8230;</span>` : 'Payment method: QR wallet transfer'}
         </div>
       </td></tr>
@@ -225,14 +225,14 @@ function buildRefundHtml({ txHash, refundAmount, originalAmount, remaining, item
 
   return `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"/><title>ArcPay Refund Receipt</title></head>
+<head><meta charset="UTF-8"/><title>Zentill Refund Receipt</title></head>
 <body style="margin:0;padding:0;background:#f4f6f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:40px 16px;">
   <tr><td align="center">
     <table width="100%" style="max-width:480px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);">
       <tr><td style="background:#122d45;padding:32px 32px 24px;text-align:center;">
         <div style="display:inline-block;background:rgba(255,255,255,0.15);border-radius:12px;padding:10px 18px;">
-          <span style="color:#fff;font-size:18px;font-weight:700;">ArcPay Global POS</span>
+          <span style="color:#fff;font-size:18px;font-weight:700;">Zentill POS</span>
         </div>
         <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:10px;">Refund Receipt</div>
       </td></tr>
@@ -262,7 +262,7 @@ function buildRefundHtml({ txHash, refundAmount, originalAmount, remaining, item
       </td></tr>
       <tr><td style="padding:28px 32px 32px;text-align:center;border-top:1px solid #f3f4f6;">
         <div style="color:#9ca3af;font-size:12px;line-height:1.6;">
-          This refund receipt was generated automatically by ArcPay Global POS.<br/>
+          This refund receipt was generated automatically by Zentill POS.<br/>
           ${hasRealHash ? `Tx: <span style="font-family:monospace;font-size:11px;">${txHash.slice(0,18)}&#8230;</span>` : ''}
         </div>
       </td></tr>

@@ -1,4 +1,4 @@
-# ArcPay Global: "Pay Like You're Home" (Ad Script)
+# Zentill: "Pay Like You're Home" (Ad Script)
 
 **Runtime:** about 75 seconds (a 30 second cutdown is at the end)
 **Tone:** warm, cinematic, lightly funny, no hard sell
@@ -13,7 +13,7 @@
 - **DANIEL (40s, Canadian):** plaid jacket, a bit lost with local things, friendly. He drives a dusty SUV with a rattle.
 - **ANANYA (early 20s, Indian):** a student with a backpack and earbuds. She is hungry and practical.
 - **MECHANIC (50s):** big laugh, oil-stained hands, a phone full of unread messages.
-- **CASHIER (30s):** calm, friendly, proud of the ArcPay Global stand on the counter.
+- **CASHIER (30s):** calm, friendly, proud of the Zentill stand on the counter.
 
 ---
 
@@ -73,7 +73,7 @@ Daniel hands over the keys, glances at the street and leaves on foot. The mechan
 
 ## SCENE 4: THE STORE (0:36 to 1:05)
 
-**EXT. A SMALL CONVENIENCE AND GIFT STORE.** Warm light. In the window, a clean sign reads **"ArcPay Global: Available here."**
+**EXT. A SMALL CONVENIENCE AND GIFT STORE.** Warm light. In the window, a clean sign reads **"Zentill: Available here."**
 
 *Tunde passes the window, stops and does a double take. He steps back and reads it. His face lights up.*
 
@@ -91,7 +91,7 @@ At the counter, ANANYA is already paying. She has a bag of food. The CASHIER typ
 
 **INT. WORKSHOP.** Daniel gets his keys. The SUV starts, purring instead of rattling. The mechanic holds up a phone with a QR on screen.
 
-> **MECHANIC:** (proud) We take ArcPay Global now.
+> **MECHANIC:** (proud) We take Zentill now.
 > **DANIEL:** (laughs) Even for car repairs?
 
 Daniel scans, pays and the success screen flashes. He shakes the mechanic's hand and drives off.
@@ -118,9 +118,9 @@ Daniel scans, pays and the success screen flashes. He shakes the mechanic's hand
 
 ## END CARD (1:15 to 1:20)
 
-**BLACK SCREEN.** The ArcPay Global logo fades in: a white circle with the USDC symbol on a blue background, with the name under it.
+**BLACK SCREEN.** The Zentill logo fades in: a white circle with the USDC symbol on a blue background, with the name under it.
 
-> **VO (calm, confident, a little smile in the voice):** ArcPay Global. Spend your USDC. Anywhere.
+> **VO (calm, confident, a little smile in the voice):** Zentill. Spend your USDC. Anywhere.
 
 **TAGLINE ON SCREEN:** *Pay like you're home.*
 **URL:** arc-pay-global.vercel.app
@@ -129,14 +129,14 @@ Daniel scans, pays and the success screen flashes. He shakes the mechanic's hand
 
 ## Voiceover Option (if you want one running through the ad)
 
-> "You earn in one place. You live in another. You shouldn't have to convert, swap or wait just to buy a perfume, fix a car or eat lunch. With ArcPay Global, merchants accept USDC with a simple QR code, and you pay straight from your wallet. No card. No transfer. No stress. ArcPay Global. Pay like you're home."
+> "You earn in one place. You live in another. You shouldn't have to convert, swap or wait just to buy a perfume, fix a car or eat lunch. With Zentill, merchants accept USDC with a simple QR code, and you pay straight from your wallet. No card. No transfer. No stress. Zentill. Pay like you're home."
 
 ---
 
 ## 30 Second Cutdown
 
 1. **(0:00 to 0:06)** Quick cuts of Tunde, Daniel and Ananya each failing to pay in USDC. Same music, quick beat.
-2. **(0:06 to 0:12)** All three arrive at the ArcPay Global store sign.
+2. **(0:06 to 0:12)** All three arrive at the Zentill store sign.
 3. **(0:12 to 0:22)** Montage: QR code on a phone, three scans, three "Payment Received" green screens, the email receipt.
 4. **(0:22 to 0:30)** Tunde, Ananya and Daniel's car pass each other. Cut to black. Logo and tagline.
 
