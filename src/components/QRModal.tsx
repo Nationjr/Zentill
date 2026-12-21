@@ -24,6 +24,18 @@ interface Props {
 
 type QrMode = 'address' | 'eip681'
 
+// The white Z mark, loaded once and reused for every QR code
+let markPromise: Promise<HTMLImageElement> | null = null
+function loadMark(): Promise<HTMLImageElement> {
+  markPromise ??= new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => { markPromise = null; reject(new Error('mark failed to load')) }
+    img.src = '/logo-mark.png'
+  })
+  return markPromise
+}
+
 export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSuccess }: Props) {
   const [copied, setCopied] = useState(false)
   const [tipPct, setTipPct] = useState(0)
@@ -127,18 +139,21 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
     if (!canvasRef.current || !paymentUri) return
     const canvas = canvasRef.current
     // High error correction so the centre logo never blocks a scan
-    void QRCode.toCanvas(canvas, paymentUri, {
-      width: 220,
-      margin: 2,
-      color: { dark: '#122d45', light: '#ffffff' },
-      errorCorrectionLevel: 'H',
-    }).then(() => {
+    void Promise.all([
+      QRCode.toCanvas(canvas, paymentUri, {
+        width: 220,
+        margin: 2,
+        color: { dark: '#122d45', light: '#ffffff' },
+        errorCorrectionLevel: 'H',
+      }),
+      loadMark().catch(() => null),
+    ]).then(([, mark]) => {
       const ctx = canvas.getContext('2d')
       if (!ctx) return
       const size = canvas.width
       const cx = size / 2
       const cy = size / 2
-      const badge = size * 0.2        // logo diameter, kept small for reliable scanning
+      const badge = size * 0.22       // logo diameter, kept small for reliable scanning
       const pad = size * 0.03
 
       // White backing so the modules behind the logo are cleanly cut out
@@ -147,34 +162,25 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
       ctx.arc(cx, cy, badge / 2 + pad, 0, Math.PI * 2)
       ctx.fill()
 
-      // Blue disc with white ring (Zentill / USDC mark)
-      ctx.fillStyle = '#3d7cc9'
+      // Zentill badge: deep blue disc with a thin white ring and the white Z mark
+      const grad = ctx.createLinearGradient(cx - badge / 2, cy - badge / 2, cx + badge / 2, cy + badge / 2)
+      grad.addColorStop(0, '#04263d')
+      grad.addColorStop(1, '#0a5d94')
+      ctx.fillStyle = grad
       ctx.beginPath()
       ctx.arc(cx, cy, badge / 2, 0, Math.PI * 2)
       ctx.fill()
-      ctx.strokeStyle = '#ffffff'
-      ctx.lineWidth = size * 0.012
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)'
+      ctx.lineWidth = size * 0.008
       ctx.beginPath()
       ctx.arc(cx, cy, badge / 2 - size * 0.012, 0, Math.PI * 2)
       ctx.stroke()
 
-      // USDC side arcs
-      ctx.lineWidth = size * 0.014
-      ctx.lineCap = 'round'
-      const r = badge * 0.34
-      ctx.beginPath()
-      ctx.arc(cx, cy, r, Math.PI * 0.72, Math.PI * 1.28)
-      ctx.stroke()
-      ctx.beginPath()
-      ctx.arc(cx, cy, r, -Math.PI * 0.28, Math.PI * 0.28)
-      ctx.stroke()
-
-      // Dollar sign
-      ctx.fillStyle = '#ffffff'
-      ctx.font = `700 ${badge * 0.46}px system-ui, sans-serif`
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      ctx.fillText('$', cx, cy + badge * 0.02)
+      if (mark) {
+        const mw = badge * 0.5
+        const mh = mw * (mark.naturalHeight / mark.naturalWidth)
+        ctx.drawImage(mark, cx - mw / 2, cy - mh / 2, mw, mh)
+      }
     })
   }, [paymentUri])
 
