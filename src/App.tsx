@@ -1,3 +1,4 @@
+import './utils/storageMigration'
 import { useState, useEffect } from 'react'
 import { ConnectKitButton } from 'connectkit'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -15,7 +16,7 @@ const CONTRACT_ADDRESS = '0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC' as `0x${st
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const CONTRACT_ABI = coreArtifact.abi as any[]
 
-const SETTINGS_KEY = 'arcpay_settings'
+const SETTINGS_KEY = 'zentill_settings'
 
 interface AppSettings {
   supplierAddress: string

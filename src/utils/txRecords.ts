@@ -1,4 +1,6 @@
-const STORAGE_KEY = 'arcpay_records'
+import './storageMigration'
+
+const STORAGE_KEY = 'zentill_records'
 
 /** Legacy full-refund marker from the first version of refunds. Still read, never written. */
 export interface RefundState {
