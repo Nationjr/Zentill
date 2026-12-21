@@ -76,14 +76,14 @@ Suggested fonts: Montserrat (headings), Inter (body).
 | Automatic payment detection | No refreshing or manual checks. The success screen appears when the payment lands. |
 | Email receipts | A clean HTML receipt with amount, fee breakdown, time and an explorer link. |
 | Analytics | Volume, net revenue, tax reserve, fees and full history, with CSV export. |
-| Revenue sharing | Send a share of the fee to a partner address you choose in Settings. |
+| Revenue sharing | Choose a partner address in Settings. Automatic payout of the fee share is planned. |
 | Installable app | Add it to your home screen. It opens full screen like a native app. |
 | Fast and cheap | Arc settles in under a second, and fees are paid in USDC. |
 
 ### Fees
 - A 0.5% processing fee is **added on top** of the charge. It is not taken out of the merchant's amount.
 - Example: charge 100.00 USDC, customer pays 100.50 USDC, merchant receives 100.00 USDC.
-- The fee is split onchain: **60% to the platform, 40% to an address the merchant chooses** (defaults to the merchant wallet).
+- Fee sharing: the contract supports a **60% platform, 40% merchant-chosen** split. Automatic payout of that split on QR payments is planned and is not live yet.
 - No monthly fee. No hardware to buy. No chargebacks.
 
 ### Works with your wallet
