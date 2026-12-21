@@ -50,7 +50,8 @@
               }
             })
           })
-          navigator.serviceWorker.register('/sw.js')
+          // Always look for a newer version of the offline cache script
+          navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(reg => reg.update())
         })
       }
     </script>

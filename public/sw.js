@@ -1,5 +1,9 @@
-const CACHE = 'zentill-v2'
-const PRECACHE = ['/', '/index.html', '/icon-192.png', '/logo-mark.png', '/splash-bg.jpg', '/manifest.json']
+// Zentill service worker.
+// Pages and code (HTML, JS, CSS) are fetched from the network first, so a new deploy shows up
+// on the very next load. The saved copy is used only when the network is unavailable.
+// Images and fonts are shown from the cache straight away and refreshed in the background.
+const CACHE = 'zentill-v3'
+const PRECACHE = ['/icon-192.png', '/logo-mark.png', '/splash-bg.jpg', '/manifest.json']
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -15,22 +19,34 @@ self.addEventListener('activate', e => {
   )
 })
 
-self.addEventListener('fetch', e => {
-  // Only handle GET requests; skip cross-origin and API calls
-  if (e.request.method !== 'GET') return
-  if (e.request.url.includes('/api/')) return
-  if (!e.request.url.startsWith(self.location.origin)) return
+const isStaticAsset = url => /\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname)
 
-  e.respondWith(
-    caches.match(e.request).then(cached => {
-      const network = fetch(e.request).then(res => {
-        if (res.ok) {
-          const clone = res.clone()
-          caches.open(CACHE).then(c => c.put(e.request, clone))
-        }
-        return res
+self.addEventListener('fetch', e => {
+  const { request } = e
+  if (request.method !== 'GET') return
+  const url = new URL(request.url)
+  if (url.origin !== self.location.origin) return
+  if (url.pathname.startsWith('/api/')) return
+
+  if (isStaticAsset(url)) {
+    // Cache first, refreshed in the background
+    e.respondWith(
+      caches.match(request).then(cached => {
+        const refresh = fetch(request).then(res => {
+          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(request, copy)) }
+          return res
+        }).catch(() => cached)
+        return cached || refresh
       })
-      return cached || network
-    })
+    )
+    return
+  }
+
+  // Pages, scripts and styles: network first, saved copy only if offline
+  e.respondWith(
+    fetch(request).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(request, copy)) }
+      return res
+    }).catch(() => caches.match(request).then(cached => cached || caches.match('/')))
   )
 })
