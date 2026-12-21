@@ -4,8 +4,6 @@
 
 A USDC point-of-sale web app for merchants. Type an amount, show a QR code (or tap phones over NFC on Android), and get paid from any wallet that holds USDC on Arc. No card terminal and no customer app.
 
-Built with [Arc Studio](https://studio.arc.io)
-
 - Live app: https://zentill.vercel.app
 - Source: https://github.com/Nationjr/Zentill
 - Contract (Arc mainnet): [`0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC`](https://explorer.arc.io/address/0x2A96Bbc34495Ec856747e6B49b7eD267F68425cC)
