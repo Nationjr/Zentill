@@ -1,5 +1,7 @@
 # Zentill POS
 
+<p align="center"><img src="brand/logo.png" alt="Zentill: Your phone is the till." width="240" /></p>
+
 A USDC point-of-sale web app for merchants. Type an amount, show a QR code (or tap phones over NFC on Android), and get paid from any wallet that holds USDC on Arc. No card terminal and no customer app.
 
 Built with [Arc Studio](https://studio.arc.io)

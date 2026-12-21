@@ -1,5 +1,5 @@
-const CACHE = 'zentill-v1'
-const PRECACHE = ['/', '/index.html', '/icon.svg', '/manifest.json']
+const CACHE = 'zentill-v2'
+const PRECACHE = ['/', '/index.html', '/icon-192.png', '/logo-mark.png', '/splash-bg.jpg', '/manifest.json']
 
 self.addEventListener('install', e => {
   e.waitUntil(

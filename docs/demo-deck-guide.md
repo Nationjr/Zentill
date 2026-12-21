@@ -14,7 +14,7 @@ Everything needed to build the deck in Google Slides, Canva or PowerPoint. Aim f
 | Background | White or very light grey `#f4f7fb`. Use full blue only on slides 1 and 6 |
 | Text colors | Navy on light slides, white on blue slides |
 | Font | Montserrat (the logo font). Fallback: Inter or Poppins. Headline 44-54 pt, body 24-28 pt, never below 20 pt |
-| Logo | Use `public/icon.svg` from the repo, top-left on every slide at about 60 px |
+| Logo | Use the Z mark from `public/logo-mark.png` (white, transparent) on a dark blue tile, top-left on every slide at about 60 px. The full lockup with the name is `brand/logo.png` |
 | Rule of thumb | One idea per slide, 25 words or fewer of body text, screenshots do the talking |
 
 **Links to use everywhere (short form on the slides)**

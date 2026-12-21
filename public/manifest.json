@@ -4,7 +4,7 @@
   "description": "Accept USDC payments instantly via QR code or NFC tap. No card terminal required.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#4A8FD4",
+  "background_color": "#04263d",
   "theme_color": "#4A8FD4",
   "orientation": "portrait-primary",
   "icons": [

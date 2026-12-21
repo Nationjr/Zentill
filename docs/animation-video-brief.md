@@ -19,7 +19,7 @@ Everything you need to plan, make and publish a 60 second animated video about t
 **Brand**
 - Colors: blue `#3d7cc9`, deep navy `#122d45`, white, soft grey `#f4f7fb`, success green `#22a06b`
 - Font: Montserrat (Bold for headlines, Medium for captions)
-- Logo: the blue USDC-style disc with "$" and arcs (`public/icon.svg`, `public/icon-512.png`)
+- Logo: the Zentill Z-with-checkmark mark on a deep blue gradient (`brand/logo.png`, `brand/icon.png`, `public/logo-mark.png`)
 - Motion feel: smooth ease-out, elements slide and pop in 0.3 to 0.5 seconds, nothing bounces wildly
 
 ---
@@ -78,7 +78,7 @@ Do not say:
 
 | Asset | Source |
 |---|---|
-| Logo (SVG and PNG) | `public/icon.svg`, `public/icon-512.png` in the repo |
+| Logo (SVG and PNG) | `brand/logo.png`, `brand/icon.png`, `public/logo-mark.png` in the repo |
 | App screens | Screenshots from your phone: keypad, QR, success screen, Analytics, Refund window |
 | Phone frame | Free mockups from Figma or Canva |
 | Icons (coin, check, envelope, wallet) | Lucide or Phosphor, tinted to the brand colors |

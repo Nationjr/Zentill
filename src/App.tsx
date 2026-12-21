@@ -4,7 +4,6 @@ import { ConnectKitButton } from 'connectkit'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SplashScreen } from './components/SplashScreen'
 import { ShoppingBag, BarChart2 } from 'lucide-react'
-import { TokenUSDC } from '@web3icons/react'
 import { POSKeypad } from './components/POSKeypad'
 import { SettingsPanel } from './components/SettingsPanel'
 import { AnalyticsTab } from './components/AnalyticsTab'
@@ -66,8 +65,8 @@ export default function App() {
       {/* Header */}
       <header className="sticky top-0 z-20 px-4 py-3 flex items-center justify-between" style={{ background: 'var(--surface-strong)', borderBottom: '1px solid var(--border)', backdropFilter: 'blur(12px)' }}>
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md" style={{ background: 'var(--accent)' }}>
-            <TokenUSDC variant="mono" size={24} className="brightness-[100]" style={{ filter: 'invert(1)' }} />
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md" style={{ background: 'linear-gradient(135deg, #04263d 0%, #0a5d94 100%)' }}>
+            <img src="/logo-mark.png" alt="" width={22} height={23} draggable={false} className="select-none" />
           </div>
           <span className="font-extrabold text-base tracking-tight" style={{ color: 'var(--ink)', fontSize: '1.05rem' }}>Zentill POS</span>
         </div>

@@ -31,7 +31,7 @@ Everything needed to design and write a marketing website for the app. Copy is r
 | White | `#ffffff` |
 | Style | Clean, flat, lots of white space, rounded corners, soft shadows |
 | Logo | Blue circle with white ring, USDC side arcs and a dollar sign. Wordmark: "Zentill" in a light geometric sans (Montserrat style). |
-| Logo files | `public/icon.svg`, `public/icon-192.png`, `public/icon-512.png` |
+| Logo files | `brand/logo.png` (Z mark with name), `brand/icon.png` (Z mark), `public/logo-mark.png` (white Z, transparent), `public/icon-512.png` |
 | Motion | Spring scale-in for the logo, expanding pulse rings, fade-up text (as in the app splash screen) |
 
 Suggested fonts: Montserrat (headings), Inter (body).
