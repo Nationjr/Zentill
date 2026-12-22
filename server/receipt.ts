@@ -1,5 +1,8 @@
 import { Resend } from 'resend'
 
+// Hosted white Zentill mark, used in the email header
+const LOGO_URL = 'https://zentill.vercel.app/logo-mark.png'
+
 const resend = new Resend(process.env.RESEND_API_KEY)
 
 export interface ReceiptPayload {
@@ -35,10 +38,9 @@ function buildHtml(r: ReceiptPayload): string {
 
       <!-- Header -->
       <tr>
-        <td style="background:#122d45;padding:32px 32px 24px;text-align:center;">
-          <div style="display:inline-block;background:rgba(255,255,255,0.15);border-radius:12px;padding:10px 18px;">
-            <span style="color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-0.5px;">Zentill POS</span>
-          </div>
+        <td style="background:#04263d;background-image:linear-gradient(135deg,#04263d 0%,#0a5d94 100%);padding:32px 32px 24px;text-align:center;">
+          <img src="${LOGO_URL}" width="44" height="46" alt="Zentill" style="display:block;margin:0 auto 12px;border:0;outline:none;text-decoration:none;" />
+          <div style="color:#ffffff;font-size:18px;font-weight:700;letter-spacing:0.2px;">Zentill POS</div>
           <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:10px;">Payment Receipt</div>
         </td>
       </tr>

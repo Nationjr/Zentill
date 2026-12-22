@@ -151,6 +151,9 @@ export default async function handler(req, res) {
   }
 }
 
+// Hosted white Zentill mark, used in the email header
+const LOGO_URL = 'https://zentill.vercel.app/logo-mark.png'
+
 function buildHtml({ invoiceId, txHash, amount, fee, net, timestamp, explorerBase }) {
   const date = new Date(timestamp).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })
   const hasRealHash = txHash && txHash !== 'qr-payment' && txHash !== '' && /^0x[0-9a-fA-F]{64}$/.test(txHash)
@@ -163,10 +166,9 @@ function buildHtml({ invoiceId, txHash, amount, fee, net, timestamp, explorerBas
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:40px 16px;">
   <tr><td align="center">
     <table width="100%" style="max-width:480px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);">
-      <tr><td style="background:#122d45;padding:32px 32px 24px;text-align:center;">
-        <div style="display:inline-block;background:rgba(255,255,255,0.15);border-radius:12px;padding:10px 18px;">
-          <span style="color:#fff;font-size:18px;font-weight:700;">Zentill POS</span>
-        </div>
+      <tr><td style="background:#04263d;background-image:linear-gradient(135deg,#04263d 0%,#0a5d94 100%);padding:32px 32px 24px;text-align:center;">
+        <img src="${LOGO_URL}" width="44" height="46" alt="Zentill" style="display:block;margin:0 auto 12px;border:0;outline:none;text-decoration:none;" />
+        <div style="color:#fff;font-size:18px;font-weight:700;letter-spacing:0.2px;">Zentill POS</div>
         <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:10px;">Payment Receipt</div>
       </td></tr>
       <tr><td style="padding:28px 32px 0;text-align:center;">
@@ -229,10 +231,9 @@ function buildRefundHtml({ txHash, refundAmount, originalAmount, remaining, item
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:40px 16px;">
   <tr><td align="center">
     <table width="100%" style="max-width:480px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);">
-      <tr><td style="background:#122d45;padding:32px 32px 24px;text-align:center;">
-        <div style="display:inline-block;background:rgba(255,255,255,0.15);border-radius:12px;padding:10px 18px;">
-          <span style="color:#fff;font-size:18px;font-weight:700;">Zentill POS</span>
-        </div>
+      <tr><td style="background:#04263d;background-image:linear-gradient(135deg,#04263d 0%,#0a5d94 100%);padding:32px 32px 24px;text-align:center;">
+        <img src="${LOGO_URL}" width="44" height="46" alt="Zentill" style="display:block;margin:0 auto 12px;border:0;outline:none;text-decoration:none;" />
+        <div style="color:#fff;font-size:18px;font-weight:700;letter-spacing:0.2px;">Zentill POS</div>
         <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:10px;">Refund Receipt</div>
       </td></tr>
       <tr><td style="padding:28px 32px 0;text-align:center;">
