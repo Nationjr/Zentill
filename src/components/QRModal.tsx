@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { WaitingSweep } from './ChargeButton'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { X, Copy, CheckCircle, ExternalLink, Loader2, Wifi } from 'lucide-react'
 import { useWatchContractEvent } from 'wagmi'
 import { erc20Abi, parseUnits } from 'viem'
@@ -38,6 +38,7 @@ function loadMark(): Promise<HTMLImageElement> {
 }
 
 export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSuccess }: Props) {
+  const reduceMotion = useReducedMotion()
   const [copied, setCopied] = useState(false)
   const [tipPct, setTipPct] = useState(0)
   const [receiptEmail, setReceiptEmail] = useState('')
@@ -264,7 +265,7 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
         exit={{ y: 60, opacity: 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         className="w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-6 space-y-4 overflow-y-auto max-h-[95dvh]"
-        style={{ background: 'var(--surface-strong)', border: '1px solid var(--border)' }}
+        style={{ background: 'var(--surface-strong)', border: '1px solid var(--border)', scrollbarGutter: 'stable both-edges' }}
       >
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -281,18 +282,33 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
           </button>
         </div>
 
-        {/* QR mode toggle */}
-        <div className="flex rounded-xl overflow-hidden border" style={{ borderColor: 'var(--border)' }}>
+        {/* QR mode switch: one pill slides under the labels. Nothing is clipped, and only a transform animates. */}
+        <div
+          role="group"
+          aria-label="QR code type"
+          className="relative grid grid-cols-2 rounded-xl select-none"
+          style={{ padding: 4, background: 'var(--surface-muted)', border: '1px solid var(--border)', isolation: 'isolate' }}
+        >
+          <motion.span
+            aria-hidden
+            className="absolute rounded-lg pointer-events-none"
+            style={{ top: 4, bottom: 4, left: 4, width: 'calc(50% - 4px)', background: 'var(--accent)', willChange: 'transform', backfaceVisibility: 'hidden' }}
+            initial={false}
+            animate={{ x: qrMode === 'address' ? '0%' : '100%' }}
+            transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 40, mass: 0.7 }}
+          />
           {(['address', 'eip681'] as QrMode[]).map(mode => (
             <button
               key={mode}
               type="button"
               aria-pressed={qrMode === mode}
               onClick={() => setQrMode(mode)}
-              className="flex-1 py-2 text-xs font-medium transition-colors"
+              className="relative z-10 h-9 rounded-lg text-xs font-semibold outline-none focus-visible:ring-2"
               style={{
-                background: qrMode === mode ? 'var(--accent)' : 'var(--surface-muted)',
                 color: qrMode === mode ? '#fff' : 'var(--muted)',
+                transition: 'color 180ms ease',
+                WebkitTapHighlightColor: 'transparent',
+                touchAction: 'manipulation',
               }}
             >
               {mode === 'address' ? 'Address (universal)' : 'EIP-681 (pre-filled)'}
