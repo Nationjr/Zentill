@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { CURRENCIES } from '../utils/currencies'
 
 export type FxRates = Record<string, number>
 
-// Fallback rates used when the live fetch fails or before the first fetch completes
+// Fallback rates used when the live fetch fails or before the first fetch completes.
+// Only these few have one. Every other currency is offered only once a live rate has loaded.
 const FALLBACK_RATES: FxRates = {
   USD: 1,
   EUR: 0.92,
@@ -11,8 +13,8 @@ const FALLBACK_RATES: FxRates = {
   GBP: 0.79,
 }
 
-// Currencies the POS displays — fetched from the API, others ignored
-const TRACKED = Object.keys(FALLBACK_RATES)
+// Currencies the POS can show: taken from the API when it has them, others ignored
+const TRACKED = Object.keys(CURRENCIES)
 
 export type RateStatus = 'loading' | 'live' | 'stale' | 'offline'
 
@@ -29,7 +31,7 @@ const STALE_AFTER_MS   = 5 * 60_000  // mark stale if last update >5 min ago
 // open.er-api.com: free, no key, updates every 24 h, base = USD
 const API_URL = 'https://open.er-api.com/v6/latest/USD'
 
-async function fetchRates(): Promise<FxRates> {
+export async function fetchRates(): Promise<FxRates> {
   const res = await fetch(API_URL, { signal: AbortSignal.timeout(8_000) })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   const json = await res.json() as { result: string; rates: Record<string, number> }
@@ -37,8 +39,10 @@ async function fetchRates(): Promise<FxRates> {
   const out: FxRates = { USD: 1 }
   for (const sym of TRACKED) {
     if (sym === 'USD') continue
-    if (typeof json.rates[sym] === 'number') out[sym] = json.rates[sym]
-    else out[sym] = FALLBACK_RATES[sym]   // symbol missing — keep fallback
+    const live = json.rates[sym]
+    if (typeof live === 'number' && live > 0) out[sym] = live
+    else if (FALLBACK_RATES[sym] !== undefined) out[sym] = FALLBACK_RATES[sym]   // keep a known fallback
+    // a currency with no live rate and no fallback is simply not offered
   }
   return out
 }

@@ -5,7 +5,7 @@
 ### Checkout
 1. **Wallet connection**: the merchant connects their crypto wallet (ConnectKit).
 2. **POS keypad**: big number keys to type the amount.
-3. **Currency picker**: USD, EUR, GBP, NGN and ARS, with a live USDC line under the amount.
+3. **Currency picker**: 42 currencies (USD, EUR, GBP, NGN, GHS, KES, ZAR, INR and more), with a live USDC line under the amount.
 4. **Rate status**: a dot that shows "Live", "stale" or "offline" rates (checked every 60 seconds).
 5. **Fee preview**: amount + 0.5% fee = what the customer pays. The merchant keeps the full amount they keyed in.
 6. **Instant QR code**: appears the moment you tap Charge, with the Zentill logo in the middle.
@@ -69,7 +69,7 @@ Each step is one beat or scene in the video.
 Connect your wallet, key in the amount, show the QR, the customer pays from any wallet, the app confirms it and emails a receipt, and you can see it in Analytics or refund part of it later.
 
 ### Keep the video accurate
-- Say 5 currencies (USD, EUR, GBP, NGN, ARS), not "any currency".
+- Say 42 currencies, not "any currency".
 - NFC is Android Chrome only.
 - Don't say the 0.5% fee is split automatically onchain. QR payments go wallet to wallet.
 - The onchain stat cards (Total Volume, Net Revenue, Tax Reserve, Platform Fees) do not change for QR payments. Show the Today section and the history instead.

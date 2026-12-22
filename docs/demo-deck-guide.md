@@ -76,7 +76,7 @@ Everything needed to build the deck in Google Slides, Canva or PowerPoint. Aim f
 2. `Customer scans the QR with any wallet` (screenshot: checkout QR with the Zentill logo in the middle)
 3. `Payment detected. Receipt sent.` (screenshot: green "Payment Received" screen)
 - Footer: `No terminal. No customer app. Works with MetaMask, Trust, Rabby, Coinbase Wallet, OKX.`
-- Feature strip under the three steps (six small chips): `5 currencies` `QR + NFC` `Auto-detect` `Email receipts` `Analytics` `One-tap refunds`
+- Feature strip under the three steps (six small chips): `42 currencies` `QR + NFC` `Auto-detect` `Email receipts` `Analytics` `One-tap refunds`
 
 **Speaker notes**
 > "The merchant types the amount, in dollars or a local currency. A QR appears instantly. The customer scans it with whatever wallet they already own. The moment the USDC lands, the app confirms it and emails a receipt. On Android the merchant can tap phones over NFC instead."
@@ -155,7 +155,7 @@ Use this as your source of truth for slides 3, 4 and 5. Anything not listed here
 | Area | What it does |
 |---|---|
 | Wallet | Connect any browser wallet. The connected wallet is the merchant wallet that receives payments. |
-| Keypad and pricing | Key in an amount in USD, EUR, GBP, NGN or ARS. The USDC equivalent shows live under the amount, with a Live / Stale / Offline rate indicator (rates are checked every 60 seconds; the rate source itself updates daily). |
+| Keypad and pricing | Key in an amount in any of 42 currencies, such as USD, EUR, GBP, NGN, GHS, KES, ZAR or INR. The USDC equivalent shows live under the amount, with a Live / Stale / Offline rate indicator (rates are checked every 60 seconds; the rate source itself updates daily). |
 | Fee preview | The 0.5% fee is added on top. The screen shows what you receive, the fee, and what the customer pays. |
 | Settings | Tax percentage, supplier address and share, and the merchant fee address. |
 | Checkout QR | Tap Charge and a QR appears at once, with the Zentill logo in the middle. Two modes: **Address** (works in every wallet; the customer picks USDC and types the amount) and **Pre-filled** (amount included; works in wallets that read payment links, such as MetaMask, Trust and Coinbase Wallet). |
@@ -184,7 +184,7 @@ Use this as your source of truth for slides 3, 4 and 5. Anything not listed here
 - Transaction history is stored on the merchant's own device, so it does not sync across devices.
 - QR payments are wallet-to-wallet. The onchain stat cards and fee split only apply to payments routed through the contract.
 - NFC is Android Chrome only. Some exchange-app scanners (Binance, Bybit) cannot read the QR; use a self-custody wallet.
-- Five currencies today.
+- 42 currencies today, each priced from a public rate source that updates daily.
 
 ### Which slide uses what
 

@@ -6,6 +6,7 @@ import { getUsdc, buildTxExplorerUrl } from '@/onchain-facts'
 import { toast } from 'sonner'
 import { QRModal } from './QRModal'
 import { CurrencyMenu } from './CurrencyMenu'
+import { CURRENCIES } from '../utils/currencies'
 import { ChargeButton, type ChargeState } from './ChargeButton'
 import { SkeletonHandoff } from './ui/SkeletonHandoff'
 import { TxRecords } from '../utils/txRecords'
@@ -127,7 +128,7 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
         style={{ background: 'var(--surface-strong)', border: '1px solid var(--border)', backdropFilter: 'blur(12px)' }}
       >
         {/* Currency selector */}
-        <CurrencyMenu value={currency} options={Object.keys(fxRates)} onChange={setCurrency} />
+        <CurrencyMenu value={currency} options={Object.keys(fxRates)} labels={CURRENCIES} onChange={setCurrency} />
 
         <div className="display text-5xl font-bold tabular-nums tracking-tight" style={{ color: 'var(--ink)', letterSpacing: '-0.04em' }}>
           {currency === 'USD' ? '$' : ''}{display}

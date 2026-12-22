@@ -18,7 +18,7 @@ Explorer: https://explorer.arc.io/address/0x2A96Bbc34495Ec856747e6B49b7eD267F684
 ### Payment Processing
 - Automatic payment detection: the app watches USDC transfers to the merchant wallet and shows a "Payment Received" screen
 - Email receipts with amount, fee breakdown and an Arc Explorer link
-- Currency conversion for USD, EUR, GBP, NGN and ARS, with a live / stale / offline rate indicator
+- Currency conversion for 42 currencies (USD, EUR, GBP, NGN, GHS, KES, ZAR, INR and more), with a live / stale / offline rate indicator
 - 0.5% fee added on top of the amount, so the merchant keeps what they charge
 - One-tap refunds from transaction history: full amount back to the customer, no fee, one wallet confirmation
 

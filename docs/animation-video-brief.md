@@ -61,7 +61,7 @@ Everything you need to plan, make and publish a 60 second animated video about t
 Safe to say:
 - A QR appears instantly and any wallet that holds USDC on Arc can pay
 - The app detects the payment and emails a receipt
-- Key in USD, EUR, GBP, NGN or ARS (these five only)
+- Key in any of 42 currencies, for example USD, EUR, GBP, NGN, GHS, KES, ZAR, INR (not "any currency")
 - Analytics, CSV export, and one-tap refunds
 - NFC tap works on Android Chrome only
 - It runs on Arc mainnet and settles in seconds
