@@ -17,7 +17,7 @@
         { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.arc.io https://*.arc.network https://rpc.solidrpc.io https://arc-testnet.drpc.org https://5042002.rpc.thirdweb.com https://rpc.testnet.arc.io https://open.er-api.com https://api.coinbase.com https://api.resend.com wss://*.walletconnect.com wss://*.walletconnect.org https://*.walletconnect.com https://*.walletconnect.org; img-src 'self' data: https:; font-src 'self' data:; frame-ancestors 'none';"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.arc.io https://*.arc.network https://rpc.solidrpc.io https://arc-testnet.drpc.org https://5042002.rpc.thirdweb.com https://rpc.testnet.arc.io https://api.coinbase.com https://latest.currency-api.pages.dev https://cdn.jsdelivr.net https://api.resend.com wss://*.walletconnect.com wss://*.walletconnect.org https://*.walletconnect.com https://*.walletconnect.org; img-src 'self' data: https:; font-src 'self' data:; frame-ancestors 'none';"
         }
       ]
     }

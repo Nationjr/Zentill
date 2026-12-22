@@ -48,7 +48,7 @@ The `ArcPayCore` contract can split that fee 60% to the platform and 40% to a fe
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS, wagmi v2, viem, ConnectKit, Framer Motion, `qrcode` |
 | Device features | Web NFC (`NDEFReader`), service worker and web manifest (PWA) |
 | Backend | Vercel serverless function (`api/receipt.js`) with Nodemailer over Gmail SMTP |
-| FX rates | open.er-api.com |
+| FX rates | Coinbase public rates feed, with an open daily rates file as backup |
 | Hosting | Vercel |
 
 ## Smart contract

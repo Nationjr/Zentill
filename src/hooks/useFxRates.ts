@@ -30,11 +30,14 @@ const POLL_INTERVAL_MS = 60_000   // look for new rates every 60 seconds
 const STALE_AFTER_MS   = 5 * 60_000  // mark stale if the last update is over 5 minutes old
 
 // Main source: Coinbase's public rates feed, quoted per 1 USDC. It needs no key and moves roughly
-// every minute. Backup: ExchangeRate-API, which only publishes once a day.
+// every minute. Backup: an open (CC0) daily rates file, tried on two mirrors. It needs no credit line.
 const COINBASE_URL = 'https://api.coinbase.com/v2/exchange-rates?currency=USDC'
-const ER_API_URL = 'https://open.er-api.com/v6/latest/USD'
+const BACKUP_URLS = [
+  'https://latest.currency-api.pages.dev/v1/currencies/usd.json',
+  'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',
+]
 
-export type RateSource = 'coinbase' | 'er-api'
+export type RateSource = 'coinbase' | 'backup'
 
 // A feed that returns far fewer currencies than expected is treated as broken, not used.
 const MIN_COVERAGE = Math.ceil(TRACKED.length * 0.8)
@@ -61,19 +64,28 @@ async function fromCoinbase(): Promise<FxRates> {
   return out
 }
 
-async function fromErApi(): Promise<FxRates> {
-  const res = await fetch(ER_API_URL, { signal: AbortSignal.timeout(8_000) })
+async function fromBackup(url: string): Promise<FxRates> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(8_000) })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  const json = await res.json() as { result: string; rates: Record<string, unknown> }
-  if (json.result !== 'success') throw new Error('API error')
-  return pick(json.rates)
+  const json = await res.json() as { usd?: Record<string, unknown> }
+  if (!json.usd) throw new Error('Unexpected response')
+  // this file uses lower-case codes
+  const upper: Record<string, unknown> = {}
+  for (const [code, value] of Object.entries(json.usd)) upper[code.toUpperCase()] = value
+  const out = pick(upper)
+  if (Object.keys(out).length < MIN_COVERAGE) throw new Error('Too few currencies')
+  return out
 }
 
 export async function fetchRates(): Promise<{ rates: FxRates; source: RateSource }> {
   try {
     return { rates: await fromCoinbase(), source: 'coinbase' }
   } catch {
-    return { rates: await fromErApi(), source: 'er-api' }
+    let lastError: unknown = new Error('No backup source')
+    for (const url of BACKUP_URLS) {
+      try { return { rates: await fromBackup(url), source: 'backup' } } catch (e) { lastError = e }
+    }
+    throw lastError
   }
 }
 
