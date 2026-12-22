@@ -59,7 +59,7 @@ function buildHtml(r: ReceiptPayload): string {
           <div style="font-size:44px;font-weight:800;color:#122d45;letter-spacing:-2px;font-variant-numeric:tabular-nums;">
             $${r.amount.toFixed(2)}
           </div>
-          <div style="color:#6b7280;font-size:14px;margin-top:4px;">USDC · Arc Testnet</div>
+          <div style="color:#6b7280;font-size:14px;margin-top:4px;">USDC · Arc Network</div>
         </td>
       </tr>
 
