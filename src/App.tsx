@@ -47,7 +47,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('pos')
 
   useEffect(() => {
-    const t = setTimeout(() => setSplash(false), 2500)
+    const t = setTimeout(() => setSplash(false), 3000)
     return () => clearTimeout(t)
   }, [])
   const [settings, setSettings] = useState<AppSettings>(() => {
