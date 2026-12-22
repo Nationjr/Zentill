@@ -135,13 +135,16 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
     emailRef.current = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) ? e : ''
   }, [receiptEmail])
 
-  // Render QR code
+  // Render QR code. It is drawn off-screen and copied over in one step, so the screen
+  // never shows a blank or half-drawn code while switching modes.
   useEffect(() => {
-    if (!canvasRef.current || !paymentUri) return
     const canvas = canvasRef.current
+    if (!canvas || !paymentUri) return
+    let cancelled = false
+    const off = document.createElement('canvas')
     // High error correction so the centre logo never blocks a scan
     void Promise.all([
-      QRCode.toCanvas(canvas, paymentUri, {
+      QRCode.toCanvas(off, paymentUri, {
         width: 220,
         margin: 2,
         color: { dark: '#122d45', light: '#ffffff' },
@@ -149,9 +152,10 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
       }),
       loadMark().catch(() => null),
     ]).then(([, mark]) => {
-      const ctx = canvas.getContext('2d')
+      if (cancelled) return
+      const ctx = off.getContext('2d')
       if (!ctx) return
-      const size = canvas.width
+      const size = off.width
       const cx = size / 2
       const cy = size / 2
       const badge = size * 0.22       // logo diameter, kept small for reliable scanning
@@ -182,7 +186,17 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
         const mh = mw * (mark.naturalHeight / mark.naturalWidth)
         ctx.drawImage(mark, cx - mw / 2, cy - mh / 2, mw, mh)
       }
+
+      // One synchronous copy to the visible canvas
+      if (canvas.width !== off.width || canvas.height !== off.height) {
+        canvas.width = off.width
+        canvas.height = off.height
+      }
+      canvas.style.width = `${off.width}px`
+      canvas.style.height = `${off.height}px`
+      canvas.getContext('2d')?.drawImage(off, 0, 0)
     })
+    return () => { cancelled = true }
   }, [paymentUri])
 
   const handleCopyUri = () => {
@@ -272,6 +286,8 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
           {(['address', 'eip681'] as QrMode[]).map(mode => (
             <button
               key={mode}
+              type="button"
+              aria-pressed={qrMode === mode}
               onClick={() => setQrMode(mode)}
               className="flex-1 py-2 text-xs font-medium transition-colors"
               style={{
@@ -317,21 +333,22 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
             className="p-3 rounded-2xl"
             style={{ background: '#fff', border: '1px solid var(--border)' }}
           >
-            <canvas ref={canvasRef} />
+            <div className="flex items-center justify-center" style={{ width: 220, height: 220 }}>
+              <canvas ref={canvasRef} />
+            </div>
           </div>
 
-          {/* Wallet compatibility note */}
-          {qrMode === 'address' ? (
-            <div className="text-xs text-center px-2" style={{ color: 'var(--muted)' }}>
+          {/* Wallet compatibility note: both versions share one cell, so the height never changes between modes */}
+          <div className="grid w-full text-xs text-center px-2" style={{ color: 'var(--muted)' }}>
+            <div style={{ gridArea: '1 / 1' }} className={qrMode === 'address' ? '' : 'invisible'} aria-hidden={qrMode !== 'address'}>
               Works with <strong>all wallets</strong> — Rabby, MetaMask, Trust, Coinbase, Bybit, OKX.
               Customer selects USDC and enters the amount.
             </div>
-          ) : (
-            <div className="text-xs text-center px-2" style={{ color: 'var(--muted)' }}>
+            <div style={{ gridArea: '1 / 1' }} className={qrMode === 'eip681' ? '' : 'invisible'} aria-hidden={qrMode !== 'eip681'}>
               Pre-fills amount. Works with MetaMask, Trust Wallet, Coinbase Wallet.
               <strong className="block mt-0.5" style={{ color: 'var(--danger)' }}>Rabby and Bybit do not support EIP-681.</strong>
             </div>
-          )}
+          </div>
 
           {/* Merchant address */}
           <div className="w-full rounded-xl px-3 py-2 text-xs font-mono break-all text-center"
@@ -434,16 +451,17 @@ export function QRModal({ invoiceId: _invoiceId, amount, merchant, onClose, onSu
           </div>
         </div>
 
-        {/* Manual confirm — address mode only */}
-        {qrMode === 'address' && (
-          <button
-            onClick={handleManualPaid}
-            className="w-full py-2.5 rounded-xl text-sm font-medium transition-colors"
-            style={{ background: 'var(--surface-muted)', color: 'var(--muted)', border: '1px solid var(--border)' }}
-          >
-            Mark as paid manually
-          </button>
-        )}
+        {/* Manual confirm: address mode only. In EIP-681 mode it keeps its space but is hidden, so nothing moves. */}
+        <button
+          onClick={handleManualPaid}
+          disabled={qrMode !== 'address'}
+          tabIndex={qrMode === 'address' ? 0 : -1}
+          aria-hidden={qrMode !== 'address'}
+          className={`w-full py-2.5 rounded-xl text-sm font-medium transition-colors ${qrMode === 'address' ? '' : 'invisible'}`}
+          style={{ background: 'var(--surface-muted)', color: 'var(--muted)', border: '1px solid var(--border)' }}
+        >
+          Mark as paid manually
+        </button>
       </motion.div>
     </motion.div>
   )
