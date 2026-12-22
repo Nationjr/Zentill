@@ -72,7 +72,7 @@ Suggested fonts: Montserrat (headings), Inter (body).
 | Instant QR checkout | The QR appears the moment you tap Charge. |
 | NFC tap payments | Android merchants can accept by phone tap (Chrome on Android). |
 | Any wallet | Customers pay from MetaMask, Trust Wallet, Rabby, Coinbase Wallet, OKX, Rainbow and more. |
-| Currency conversion | Key in any of 42 currencies, including USD, EUR, GBP, NGN, GHS, KES, ZAR, INR and AED. Market rates are checked every 60 seconds (the rate source updates daily), with a clear live/stale/offline indicator. |
+| Currency conversion | Key in any of 42 currencies, including USD, EUR, GBP, NGN, GHS, KES, ZAR, INR and AED. Market rates are checked every 60 seconds from Coinbase's public rates feed, with a daily backup source, with a clear live/stale/offline indicator. |
 | Automatic payment detection | No refreshing or manual checks. The success screen appears when the payment lands. |
 | Email receipts | A clean HTML receipt with amount, fee breakdown, time and an explorer link. |
 | Analytics | Volume, net revenue, tax reserve, fees and full history, with CSV export. |

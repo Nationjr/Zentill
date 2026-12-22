@@ -70,7 +70,7 @@ Address mode works with essentially any wallet. Pre-filled mode works in MetaMas
 No. NFC tap needs an Android phone with Chrome. Everyone else uses the QR code.
 
 **18. Which currencies can be keyed in?**
-42 currencies, including USD, EUR, GBP, NGN, GHS, KES, ZAR, INR and AED. Rates come from a public source that updates daily and are checked every minute.
+42 currencies, including USD, EUR, GBP, NGN, GHS, KES, ZAR, INR and AED. Rates come from Coinbase's public rates feed, which moves roughly every minute, and are checked every minute. If it is unavailable, a source that updates once a day is used instead.
 
 **19. Does it work offline?**
 No. It needs an internet connection to watch for payments.

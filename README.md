@@ -11,7 +11,7 @@ A USDC point-of-sale web app for merchants. Type an amount, show a QR code (or t
 ## What it does
 
 **Merchant**
-- Connect a wallet and key in an amount in any of 42 currencies, including USD, EUR, GBP, NGN, GHS, KES, ZAR, INR and AED. The USDC equivalent is shown using market rates checked every 60 seconds, with a live, stale or offline indicator.
+- Connect a wallet and key in an amount in any of 42 currencies, including USD, EUR, GBP, NGN, GHS, KES, ZAR, INR and AED. The USDC equivalent is shown using market rates from Coinbase's public rates feed, checked every 60 seconds (with a daily backup source), and a live, stale or offline indicator.
 - A checkout QR appears instantly, with the Zentill logo in the middle. Two modes: **Address** (works in every wallet; the customer enters the amount) and **Pre-filled** (amount included; works in MetaMask, Trust Wallet and Coinbase Wallet).
 - On Android Chrome, accept payment with an **NFC tap** instead of the QR.
 - The app watches the chain, detects the incoming USDC transfer and shows a "Payment Received" screen.

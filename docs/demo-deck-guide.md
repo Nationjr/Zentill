@@ -155,7 +155,7 @@ Use this as your source of truth for slides 3, 4 and 5. Anything not listed here
 | Area | What it does |
 |---|---|
 | Wallet | Connect any browser wallet. The connected wallet is the merchant wallet that receives payments. |
-| Keypad and pricing | Key in an amount in any of 42 currencies, such as USD, EUR, GBP, NGN, GHS, KES, ZAR or INR. The USDC equivalent shows live under the amount, with a Live / Stale / Offline rate indicator (rates are checked every 60 seconds; the rate source itself updates daily). |
+| Keypad and pricing | Key in an amount in any of 42 currencies, such as USD, EUR, GBP, NGN, GHS, KES, ZAR or INR. The USDC equivalent shows live under the amount, with a Live / Stale / Offline rate indicator (rates are checked every 60 seconds from Coinbase's public rates feed, which moves roughly every minute; a daily source is the backup). |
 | Fee preview | The 0.5% fee is added on top. The screen shows what you receive, the fee, and what the customer pays. |
 | Settings | Tax percentage, supplier address and share, and the merchant fee address. |
 | Checkout QR | Tap Charge and a QR appears at once, with the Zentill logo in the middle. Two modes: **Address** (works in every wallet; the customer picks USDC and types the amount) and **Pre-filled** (amount included; works in wallets that read payment links, such as MetaMask, Trust and Coinbase Wallet). |
@@ -184,7 +184,7 @@ Use this as your source of truth for slides 3, 4 and 5. Anything not listed here
 - Transaction history is stored on the merchant's own device, so it does not sync across devices.
 - QR payments are wallet-to-wallet. The onchain stat cards and fee split only apply to payments routed through the contract.
 - NFC is Android Chrome only. Some exchange-app scanners (Binance, Bybit) cannot read the QR; use a self-custody wallet.
-- 42 currencies today, each priced from a public rate source that updates daily.
+- 42 currencies today, each priced from Coinbase's public rates feed, checked every minute, with a daily backup source.
 
 ### Which slide uses what
 

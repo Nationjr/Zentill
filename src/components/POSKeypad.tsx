@@ -25,7 +25,7 @@ interface Props {
 export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _contractAbi, supplierAddress: _supplierAddress, taxBps, supplierBps }: Props) {
   void _contractAddress; void _contractAbi
   const { address, isConnected } = useAccount()
-  const { rates: fxRates, status: fxStatus, updatedAt: fxUpdatedAt, refresh: fxRefresh } = useFxRates()
+  const { rates: fxRates, status: fxStatus, updatedAt: fxUpdatedAt, source: fxSource, refresh: fxRefresh } = useFxRates()
   const [display, setDisplay] = useState('0')
   const [currency, setCurrency] = useState<string>('USD')
   const [showQR, setShowQR] = useState(false)
@@ -148,7 +148,7 @@ export function POSKeypad({ contractAddress: _contractAddress, contractAbi: _con
           <SkeletonHandoff loading={fxStatus === 'loading'} minWidth={150} minHeight={18} radius={6}>
             <span className="inline-flex items-center gap-1.5">
           {fxStatus === 'live' && (
-            <><div className="w-2 h-2 rounded-full bg-green-500" /><span className="text-xs" style={{ color: 'var(--subtle)' }}>Live rates {fxUpdatedAt ? `· ${fxUpdatedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}</span></>
+            <><div className="w-2 h-2 rounded-full bg-green-500" /><span className="text-xs" style={{ color: 'var(--subtle)' }}>Live rates {fxUpdatedAt ? `· ${fxUpdatedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}{fxSource === 'er-api' && <> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" className="underline">Rates By Exchange Rate API</a></>}</span></>
           )}
           {fxStatus === 'stale' && (
             <><div className="w-2 h-2 rounded-full bg-amber-400" /><span className="text-xs" style={{ color: 'var(--subtle)' }}>Rates may be stale</span><button onClick={fxRefresh} className="ml-1 hover:opacity-70 transition-opacity" title="Refresh rates"><RefreshCw size={10} style={{ color: 'var(--muted)' }} /></button></>

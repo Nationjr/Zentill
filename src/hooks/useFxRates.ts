@@ -22,44 +22,76 @@ interface UseFxRatesResult {
   rates: FxRates
   status: RateStatus
   updatedAt: Date | null
+  source: RateSource | null
   refresh: () => void
 }
 
-const POLL_INTERVAL_MS = 60_000   // re-fetch every 60 seconds
-const STALE_AFTER_MS   = 5 * 60_000  // mark stale if last update >5 min ago
+const POLL_INTERVAL_MS = 60_000   // look for new rates every 60 seconds
+const STALE_AFTER_MS   = 5 * 60_000  // mark stale if the last update is over 5 minutes old
 
-// open.er-api.com: free, no key, updates every 24 h, base = USD
-const API_URL = 'https://open.er-api.com/v6/latest/USD'
+// Main source: Coinbase's public rates feed, quoted per 1 USDC. It needs no key and moves roughly
+// every minute. Backup: ExchangeRate-API, which only publishes once a day.
+const COINBASE_URL = 'https://api.coinbase.com/v2/exchange-rates?currency=USDC'
+const ER_API_URL = 'https://open.er-api.com/v6/latest/USD'
 
-export async function fetchRates(): Promise<FxRates> {
-  const res = await fetch(API_URL, { signal: AbortSignal.timeout(8_000) })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  const json = await res.json() as { result: string; rates: Record<string, number> }
-  if (json.result !== 'success') throw new Error('API error')
+export type RateSource = 'coinbase' | 'er-api'
+
+// A feed that returns far fewer currencies than expected is treated as broken, not used.
+const MIN_COVERAGE = Math.ceil(TRACKED.length * 0.8)
+
+function pick(source: Record<string, unknown>): FxRates {
   const out: FxRates = { USD: 1 }
   for (const sym of TRACKED) {
     if (sym === 'USD') continue
-    const live = json.rates[sym]
-    if (typeof live === 'number' && live > 0) out[sym] = live
+    const live = Number(source[sym])
+    if (Number.isFinite(live) && live > 0) out[sym] = live
     else if (FALLBACK_RATES[sym] !== undefined) out[sym] = FALLBACK_RATES[sym]   // keep a known fallback
     // a currency with no live rate and no fallback is simply not offered
   }
   return out
 }
 
+async function fromCoinbase(): Promise<FxRates> {
+  const res = await fetch(COINBASE_URL, { signal: AbortSignal.timeout(8_000), cache: 'no-store' })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  const json = await res.json() as { data?: { currency?: string; rates?: Record<string, unknown> } }
+  if (json.data?.currency !== 'USDC' || !json.data.rates) throw new Error('Unexpected response')
+  const out = pick(json.data.rates)
+  if (Object.keys(out).length < MIN_COVERAGE) throw new Error('Too few currencies')
+  return out
+}
+
+async function fromErApi(): Promise<FxRates> {
+  const res = await fetch(ER_API_URL, { signal: AbortSignal.timeout(8_000) })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  const json = await res.json() as { result: string; rates: Record<string, unknown> }
+  if (json.result !== 'success') throw new Error('API error')
+  return pick(json.rates)
+}
+
+export async function fetchRates(): Promise<{ rates: FxRates; source: RateSource }> {
+  try {
+    return { rates: await fromCoinbase(), source: 'coinbase' }
+  } catch {
+    return { rates: await fromErApi(), source: 'er-api' }
+  }
+}
+
 export function useFxRates(): UseFxRatesResult {
   const [rates, setRates] = useState<FxRates>(FALLBACK_RATES)
   const [status, setStatus] = useState<RateStatus>('loading')
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null)
+  const [source, setSource] = useState<RateSource | null>(null)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const staleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const mountedRef = useRef(true)
 
   const doFetch = () => {
     fetchRates()
-      .then(r => {
+      .then(({ rates: r, source: src }) => {
         if (!mountedRef.current) return
         setRates(r)
+        setSource(src)
         setStatus('live')
         const now = new Date()
         setUpdatedAt(now)
@@ -79,13 +111,17 @@ export function useFxRates(): UseFxRatesResult {
   useEffect(() => {
     mountedRef.current = true
     doFetch()
-    timerRef.current = setInterval(doFetch, POLL_INTERVAL_MS)
+    // Only poll while the app is on screen, and catch up straight away when it comes back
+    timerRef.current = setInterval(() => { if (document.visibilityState === 'visible') doFetch() }, POLL_INTERVAL_MS)
+    const onVisible = () => { if (document.visibilityState === 'visible') doFetch() }
+    document.addEventListener('visibilitychange', onVisible)
     return () => {
+      document.removeEventListener('visibilitychange', onVisible)
       mountedRef.current = false
       if (timerRef.current) clearInterval(timerRef.current)
       if (staleTimerRef.current) clearTimeout(staleTimerRef.current)
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  return { rates, status, updatedAt, refresh: doFetch }
+  return { rates, status, updatedAt, source, refresh: doFetch }
 }
