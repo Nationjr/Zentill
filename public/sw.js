@@ -2,8 +2,8 @@
 // Pages and code (HTML, JS, CSS) are fetched from the network first, so a new deploy shows up
 // on the very next load. The saved copy is used only when the network is unavailable.
 // Images and fonts are shown from the cache straight away and refreshed in the background.
-const CACHE = 'zentill-v4'
-const PRECACHE = ['/icon-192.png', '/logo-mark.png', '/splash-bg.jpg', '/splash-mark.png', '/splash-name.png', '/splash-slogan.png', '/manifest.json']
+const CACHE = 'zentill-v5'
+const PRECACHE = ['/icon-192.png', '/logo-mark.png', '/splash-mark.png', '/splash-entill.png', '/manifest.json']
 
 self.addEventListener('install', e => {
   e.waitUntil(
