@@ -46,7 +46,7 @@ export function TabBar<T extends string>({ tabs, active, onChange }: Props<T>) {
   return (
     <nav
       aria-label="Main"
-      className="sticky bottom-0 z-10 px-4 py-2"
+      className="shrink-0 z-10 px-4 py-2"
       style={{
         background: 'var(--surface-strong)',
         borderTop: '1px solid var(--border)',

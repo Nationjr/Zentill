@@ -1,5 +1,5 @@
 import './utils/storageMigration'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { ConnectKitButton } from 'connectkit'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SplashScreen } from './components/SplashScreen'
@@ -45,6 +45,8 @@ const TABS: readonly TabItem<Tab>[] = [
 export default function App() {
   const [splash, setSplash] = useState(true)
   const [tab, setTab] = useState<Tab>('pos')
+  const mainRef = useRef<HTMLElement>(null)
+  useEffect(() => { mainRef.current?.scrollTo({ top: 0 }) }, [tab])
 
   useEffect(() => {
     const t = setTimeout(() => setSplash(false), 3000)
@@ -66,9 +68,9 @@ export default function App() {
     <AnimatePresence>
       {splash && <SplashScreen key="splash" />}
     </AnimatePresence>
-    <div className="min-h-dvh flex flex-col" style={{ background: 'var(--bg-gradient)' }}>
+    <div className="h-dvh flex flex-col overflow-hidden" style={{ background: 'var(--bg-gradient)' }}>
       {/* Header */}
-      <header className="sticky top-0 z-20 px-4 py-3 flex items-center justify-between" style={{ background: 'var(--surface-strong)', borderBottom: '1px solid var(--border)', backdropFilter: 'blur(12px)' }}>
+      <header className="shrink-0 z-20 px-4 py-3 flex items-center justify-between" style={{ background: 'var(--surface-strong)', borderBottom: '1px solid var(--border)', backdropFilter: 'blur(12px)' }}>
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md" style={{ background: 'linear-gradient(135deg, #04263d 0%, #0a5d94 100%)' }}>
             <img src="/logo-mark.png" alt="" width={22} height={23} draggable={false} className="select-none" />
@@ -79,10 +81,10 @@ export default function App() {
       </header>
 
       {/* Content */}
-      <main className="flex-1 px-4 pt-5">
+      <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 pt-5 pb-6" style={{ scrollbarGutter: 'stable', overscrollBehavior: 'contain' }}>
         <AnimatePresence mode="wait">
           {tab === 'settings' ? (
-            <motion.div key="settings" initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -40, opacity: 0 }} transition={{ duration: 0.2 }}>
+            <motion.div key="settings" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
               <SettingsPanel settings={settings} onSave={saveSettings} onBack={() => setTab('pos')} />
             </motion.div>
           ) : tab === 'pos' ? (
